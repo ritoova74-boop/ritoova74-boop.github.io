@@ -65,3 +65,5 @@ Comptes, courses et chauffeurs sont partagés entre tous les appareils grâce à
   - `update public.profiles set role = 'driver', driver_id = 'd1' where email = 'ADRESSE';`
 - Espace chauffeur : adresse du site + `#chauffeur`. Admin : adresse du site + `#admin`. Les deux demandent une connexion avec le bon rôle.
 - E-mails (confirmation d'inscription, mot de passe oublié) : envoyés par Supabase. L'envoi intégré est limité à quelques e-mails par heure : avant le lancement, brancher un vrai service d'envoi (Authentication > Emails > SMTP Settings) et traduire les modèles d'e-mails.
+
+- Devenir chauffeur : vue `join` (`#devenir-chauffeur`, bouton du menu et bandeau de l'accueil). Formulaire en 3 étapes, documents envoyés dans le stockage privé `driver-docs`, ligne dans `driver_applications`. L'admin examine dans `#admin` > Candidatures (liens signés 10 min) et accepte ou refuse par la RPC `review_application` ; « Retirer l'accès » appelle `revoke_driver` (`supabase/drivers_join.sql`).

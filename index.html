@@ -477,6 +477,44 @@ html{-webkit-tap-highlight-color:transparent}
   .hero .wrap.hgrid{gap:18px!important;padding-bottom:28px!important}
 }
 #driver-side:empty,#driver-nav:empty{display:none}
+/* ---- Devenir chauffeur ---- */
+nav.main button.navjoin{color:var(--amber);box-shadow:inset 0 0 0 1px rgba(242,169,0,.45);margin-left:6px}
+nav.main button.navjoin[aria-current="page"]{background:var(--amber);color:var(--ink)}
+.jcta{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:28px;border-radius:22px;border:1px solid rgba(242,169,0,.4);background:linear-gradient(120deg,rgba(242,169,0,.12),var(--panel) 55%)}
+.jcta .stack{max-width:60ch}
+.jhero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}
+.jhero h1{font-size:clamp(34px,5vw,58px)} .jhero .lede{color:#C3CADA;font-size:17px;max-width:52ch}
+.jben{display:grid;gap:12px} .jben .sig{padding:16px}
+@media (max-width:900px){.jhero{grid-template-columns:minmax(0,1fr)}}
+.jlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.jlist li{padding-left:24px;position:relative} .jlist li::before{content:"";position:absolute;left:3px;top:7px;width:10px;height:6px;border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg)}
+.jsteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px} .jsteps li{display:flex;align-items:center}
+.jform{max-width:820px;width:100%;margin-inline:auto;scroll-margin-top:90px}
+.jbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jbar div{display:flex;gap:8px;align-items:center;padding-top:10px;border-top:3px solid var(--line);color:var(--muted);font-size:13px;font-weight:600}
+.jbar div.on{border-color:var(--amber);color:var(--fg)} .jbar b{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--panel2);font-size:12px;flex:none}
+.jbar div.on b{background:var(--amber);color:var(--ink)}
+@media (max-width:520px){.jbar span{display:none}}
+.jgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px} .jgrid .jfull{grid-column:1/-1}
+@media (max-width:560px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+.req{color:var(--amber)}
+.jdocs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.jdocs{grid-template-columns:minmax(0,1fr)}}
+.jdoc{display:flex;gap:12px;align-items:center;padding:10px;border:1px dashed var(--line2);border-radius:14px;cursor:pointer;margin:0;color:var(--fg);font-size:14px;min-height:76px;transition:border-color .15s,background-color .15s}
+.jdoc:hover{border-color:var(--amber)} .jdoc.has{border-style:solid;border-color:rgba(76,197,135,.55);background:var(--ok-soft)}
+.jdoc:focus-within{outline:2px solid var(--amber);outline-offset:2px}
+.jth{width:56px;height:56px;border-radius:10px;background:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.jth img{width:56px;height:56px;object-fit:cover} .jth .plus{font-size:26px;color:var(--amber)} .pdf{font-weight:800;font-size:12px;color:var(--amber)}
+.jdl{display:flex;flex-direction:column;gap:2px;min-width:0} .jdl .small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.jnav .btn[disabled]{opacity:.8;display:inline-flex;gap:8px;align-items:center}
+.appdlg{width:min(720px,100%)} .appdlg table.rc td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line);color:var(--fg)}
+.appdocs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.appdoc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--ink)}
+.appdoc img{width:100%;height:90px;object-fit:cover;border-radius:8px} .appdoc .pdf{height:90px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--panel2)}
+.appdoc:hover{border-color:var(--amber)} .appdoc.none{justify-content:center;opacity:.6}
+.appdec{border-top:1px solid var(--line);padding-top:14px}
+.appc .btn{align-self:flex-start}
 @media (max-width:700px){
   .ai-fab{padding:8px!important;border-radius:50%} .ai-fab>span:not(.ai-av){display:none}
   .ai-fab.away{transform:translateY(140%);opacity:0;pointer-events:none}
@@ -509,6 +547,7 @@ html{-webkit-tap-highlight-color:transparent}
       <button data-view="home" data-i="nav_book"></button>
       <button data-view="airport" data-i="nav_airport"></button>
       <button data-view="tour" data-i="nav_tour"></button>
+      <button data-view="join" class="navjoin" data-i="nav_join"></button>
     </nav></div>
     <div class="hright">
       <button type="button" class="acct out" id="acct-btn">Se connecter</button>
@@ -556,6 +595,7 @@ html{-webkit-tap-highlight-color:transparent}
       <div class="band-head"><div class="stack"><span class="eyebrow" data-i="qual_eyebrow"></span><h2 data-i="qual_title"></h2></div></div>
       <div class="grid4" id="quality"></div>
     </div>
+    <div class="band"><div class="jcta"><div class="stack" style="gap:8px"><span class="eyebrow" data-i="nav_join"></span><h2 data-i="jn_cta_t"></h2><p class="muted" data-i="jn_cta_d"></p></div><button type="button" class="btn big" id="jcta-btn" data-i="nav_join"></button></div></div>
     <div class="band" id="faq-band">
       <div class="band-head"><div class="stack"><span class="eyebrow" data-i="faq_eyebrow"></span><h2 data-i="faq_title"></h2></div></div>
       <div class="faq" id="faq"></div>
@@ -626,6 +666,10 @@ html{-webkit-tap-highlight-color:transparent}
 
 <section class="view" id="view-account" hidden>
   <div class="wrap"><div class="band stack" style="gap:28px;padding-top:36px" id="account-root"></div></div>
+</section>
+
+<section class="view" id="view-join" hidden>
+  <div class="wrap"><div class="band stack" style="gap:28px;padding-top:36px" id="join-root"></div></div>
 </section>
 
 <section class="view" id="view-legal" hidden>
@@ -1058,7 +1102,7 @@ S.rides.forEach(r=>{ if(r.example&&!r.user) r.user=DEMO_MAIL; });
 function stash(){ if(me&&ACC[me]){ const a=ACC[me]; a.points=S.points||0; a.sub=S.sub||null; a.fav=S.fav||null; saveAcc(); } }
 function syncSubs(){ S.subs=S.subs.filter(s=>!s.acct); Object.values(ACC).forEach(a=>{ if(a.sub) S.subs.push({name:a.name,plan:a.sub,acct:a.email}); }); }
 function login(email){ stash(); me=email; const a=ACC[me]; S.points=a.points||0; S.sub=a.sub||null; S.fav=a.fav||null; syncSubs(); saveAcc(); save(); }
-function logout(){ fbSignOut(); try{ if(CLOUD&&sb) sb.auth.signOut(); driverGeo(false); }catch(e){} stash(); me=null; S.points=0; S.sub=null; S.fav=null; S.current=null; syncSubs(); saveAcc(); save(); toast(t("acc_bye")); go("home"); }
+function logout(){ fbSignOut(); try{ JOIN.app=undefined; JOIN.vals={}; JOIN.files={}; JOIN.step=1; ADM.apps=null; ADM.accts=null; }catch(e){} try{ if(CLOUD&&sb) sb.auth.signOut(); driverGeo(false); }catch(e){} stash(); me=null; S.points=0; S.sub=null; S.fav=null; S.current=null; syncSubs(); saveAcc(); save(); toast(t("acc_bye")); go("home"); }
 if(me){ const a=ACC[me]; S.points=a.points||0; S.sub=a.sub||null; S.fav=a.fav||null; } else { S.points=0; S.sub=null; S.fav=null; }
 syncSubs();
 const firstName=n=>(n||"").trim().split(/\s+/)[0]||"";
@@ -1772,7 +1816,7 @@ function staffGate(kind){
   const o=$("sg-out"); if(o) o.onclick=()=>{ logout(); go(kind==="admin"?"admin":"driver"); };
 }
 function renderDriver(){
-  if(CLOUD&&!["driver","admin"].includes(myRole())) return staffGate("driver");
+  if(CLOUD&&!["driver","admin"].includes(myRole())){ if(me&&sb&&!renderDriver.rechecked){ renderDriver.rechecked=true; sb.auth.getUser().then(({data})=>{ if(data&&data.user) cloudLogin(data.user); }); } return staffGate("driver"); }
   if(CLOUD&&myRole()==="driver") S.me=myDriver();
   const pendingFor=id=>S.rides.find(r=>r.status==="searching"&&r.offerTo===id);
   $("driver-pick").innerHTML=S.drivers.map(d=>`<button data-d="${d.id}" aria-pressed="${S.me===d.id}">${esc(d.name)} · ${CATS[d.cat].name}${pendingFor(d.id)?'<i class="ping"></i>':""}</button>`).join("")+(CLOUD?`<span class="small muted">Admin : choisissez le chauffeur à suivre.</span>`:`<span class="small muted">Démo : choisissez le chauffeur connecté.</span>`);
@@ -1880,8 +1924,8 @@ function renderAdmin(){
     <td>${r.pay==="card"?"Carte":"Espèces"}${r.pay==="cash"?`<div class="small muted">acompte ${fmt(r.q.deposit)}</div>`:""}</td><td class="num">${fmt(r.q.total)}</td>
     <td class="num">${dn?fmt(r.q.total*DRIVER_SHARE):"—"}</td><td class="num">${dn?fmt(r.q.total*TARIF.partA):"—"}</td><td class="num"><b>${dn?fmt(r.q.total*TARIF.partB):"—"}</b></td></tr>`;}).join("");
   const dcards=S.drivers.map(d=>{const mine=done.filter(r=>r.driver===d.id), bal=mine.filter(r=>r.pay==="card").reduce((s,r)=>s+r.q.total*DRIVER_SHARE,0)+mine.reduce((s,r)=>s+(r.tip||0),0);
-    return `<div class="dcard"><div class="row between"><b>${esc(d.name)}</b>${busy(d.id)?'<span class="chip info">En course</span>':d.online?'<span class="chip ok">En service</span>':'<span class="chip mute">Hors service</span>'}</div><span class="small muted">${CATS[d.cat].name} · ${CATS[d.cat].model} · ${d.plate}</span><span class="small">${mine.length} course(s) · ${fmt(mine.reduce((s,r)=>s+r.q.total,0))}</span><span class="small">À verser au chauffeur : <b>${fmt(bal)}</b></span></div>`;}).join("");
-  $("admin-root").innerHTML=`<div class="band-head" style="margin:0"><div class="stack"><span class="eyebrow">Admin</span><h2>Tableau de bord</h2><p class="muted">Courses, commissions, abonnements et soldes des chauffeurs.</p></div><button class="btn ghost small" id="a-reset">Réinitialiser la démo</button></div>
+    return `<div class="dcard"><div class="row between"><b>${esc(d.name)}</b>${busy(d.id)?'<span class="chip info">En course</span>':d.online?'<span class="chip ok">En service</span>':'<span class="chip mute">Hors service</span>'}</div><span class="small muted">${CATS[d.cat].name} · ${CATS[d.cat].model} · ${d.plate}</span><span class="small">${mine.length} course(s) · ${fmt(mine.reduce((s,r)=>s+r.q.total,0))}</span><span class="small">À verser au chauffeur : <b>${fmt(bal)}</b></span>${admDriverAccess(d)}</div>`;}).join("");
+  $("admin-root").innerHTML=`<div class="band-head" style="margin:0"><div class="stack"><span class="eyebrow">Admin</span><h2>Tableau de bord</h2><p class="muted">Candidatures, chauffeurs, courses et commissions.</p></div><button class="btn ghost small" id="a-reset">Réinitialiser la démo</button></div>
     <div class="kpis"><div class="kpi hl"><span class="small muted">Commission totale (25 %)</span><div class="v">${fmt(ca*TARIF.commission)}</div></div>
       <div class="kpi"><span class="small muted">Part A (7 %)</span><div class="v">${fmt(ca*TARIF.partA)}</div></div><div class="kpi"><span class="small muted">Part B (18 %)</span><div class="v">${fmt(ca*TARIF.partB)}</div></div>
       <div class="kpi"><span class="small muted">Abonnements / mois</span><div class="v">${fmt(subRev)}</div><span class="small muted">${S.subs.length} abonné(s)</span></div></div>
@@ -1897,6 +1941,7 @@ function renderAdmin(){
     <div class="stack"><h3>Courses</h3><div class="tablewrap"><table style="min-width:980px"><thead><tr><th>N°</th><th>Type</th><th>Trajet</th><th>Chauffeur</th><th>État</th><th>Paiement</th><th class="num">Prix</th><th class="num">Chauffeur 75 %</th><th class="num">Part A 7 %</th><th class="num">Part B 18 %</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   $("a-gm").onsubmit=async(e)=>{ e.preventDefault(); const v=$("a-gmkey").value.trim(); if(!v) return; try{ localStorage.setItem("ritoova-gmkey",v); }catch(er){} toast("Connexion à Google Maps…"); await reloadMaps(); toast(RM.g?"Google Maps activé":"Clé refusée : carte gratuite gardée"); };
   if($("a-gmdel")) $("a-gmdel").onclick=async()=>{ try{ localStorage.removeItem("ritoova-gmkey"); }catch(er){} await reloadMaps(); toast("Clé retirée : carte gratuite OpenFreeMap"); };
+  { const head=$("admin-root").firstElementChild, box=document.createElement("div"); box.className="stack"; box.id="adm-apps"; head.after(box); renderAdmApps(); wireRevoke(); }
   if(CLOUD){ $("a-reset").remove(); } else $("a-reset").onclick=()=>{ S=seed(); if(me&&ACC[me]){ S.points=ACC[me].points||0; S.sub=ACC[me].sub||null; S.fav=ACC[me].fav||null; } syncSubs(); save(); render(); toast("Démo réinitialisée"); };
 }
 
@@ -2402,6 +2447,7 @@ function cloudListen(){
       if(i>=0) S.rides[i]=r; else S.rides.push(r);
       if(r.status==="searching"&&r.offerTo&&r.offerTo===myDriver()) startRing(); rideAlerts();
       try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} render(true); })
+    .on("postgres_changes",{event:"*",schema:"public",table:"driver_applications"},()=>{ if(myRole()==="admin"){ ADM.apps=null; } JOIN.app=undefined; render(true); })
     .on("postgres_changes",{event:"*",schema:"public",table:"drivers"},p=>{ const x=p.new&&p.new.id?p.new:null; if(!x) return;
       const d=driverFromRow(x), i=S.drivers.findIndex(q=>q.id===d.id); if(i>=0) S.drivers[i]=d; else S.drivers.push(d); render(true); })
     .subscribe();
@@ -2450,6 +2496,219 @@ async function cloudStart(){
   else { if(me){ me=null; saveAcc(); } S.rides=[]; S.current=null; await cloudPull(); render(); }
   cloudListen();
 }
+
+/* ================= Devenir chauffeur (candidature) + validation par l'admin ================= */
+const JL=(fr,nl,en)=>[fr,nl,en,en,en];
+Object.assign(T,{
+  nav_join:JL("Devenir chauffeur","Word chauffeur","Become a driver"),
+  jn_eyebrow:JL("Chauffeurs professionnels","Professionele chauffeurs","Professional drivers"),
+  jn_title:JL("Conduisez avec Ritoova","Rijd met Ritoova","Drive with Ritoova"),
+  jn_lede:JL("Des clients qui réservent à l'avance, des prix fixes et des courses bien payées. Envoyez votre candidature en 5 minutes : nous vous répondons sous 48 heures.","Klanten die vooraf boeken, vaste prijzen en goed betaalde ritten. Stuur uw kandidatuur in 5 minuten: we antwoorden binnen 48 uur.","Customers who book ahead, fixed prices and well-paid rides. Apply in 5 minutes: we reply within 48 hours."),
+  jn_b1:JL("75 % pour vous","75 % voor u","75% for you"), jn_b1d:JL("Vous gardez 75 % du prix de chaque course. Les pourboires sont à 100 % pour vous.","U houdt 75 % van de prijs van elke rit. Fooien zijn 100 % voor u.","You keep 75% of every fare. Tips are 100% yours."),
+  jn_b2:JL("Prix fixe, zéro discussion","Vaste prijs, geen discussie","Fixed price, no haggling"), jn_b2d:JL("Le client a payé avant de monter. Vous conduisez, c'est tout.","De klant heeft betaald voor hij instapt. U rijdt, meer niet.","The customer has paid before getting in. You just drive."),
+  jn_b3:JL("Vous choisissez vos heures","U kiest uw uren","You choose your hours"), jn_b3d:JL("Passez en service quand vous voulez, depuis votre téléphone.","Ga in dienst wanneer u wilt, vanaf uw telefoon.","Go on duty whenever you like, from your phone."),
+  jn_req:JL("Ce qu'il vous faut","Wat u nodig hebt","What you need"),
+  jn_r1:JL("Une carte de chauffeur (certificat de capacité) valide","Een geldige chauffeurskaart (bekwaamheidsattest)","A valid driver card (certificate of competence)"),
+  jn_r2:JL("Un permis de conduire B valide","Een geldig rijbewijs B","A valid B driving licence"),
+  jn_r3:JL("Une voiture récente, propre et assurée pour le transport de personnes","Een recente, nette wagen, verzekerd voor personenvervoer","A recent, clean car insured for passenger transport"),
+  jn_r4:JL("Un smartphone avec Internet et le GPS","Een smartphone met internet en gps","A smartphone with internet and GPS"),
+  jn_how:JL("Comment ça se passe","Hoe het verloopt","How it works"),
+  jn_h1:JL("Vous envoyez votre candidature et vos documents","U stuurt uw kandidatuur en documenten","You send your application and documents"),
+  jn_h2:JL("Nous vérifions tout sous 48 heures","Wij controleren alles binnen 48 uur","We check everything within 48 hours"),
+  jn_h3:JL("Vous recevez votre accès chauffeur","U krijgt uw chauffeurstoegang","You get your driver access"),
+  jn_s1:JL("Vous","U","You"), jn_s2:JL("Licence et voiture","Vergunning en wagen","Licence & car"), jn_s3:JL("Documents","Documenten","Documents"),
+  jn_birth:JL("Date de naissance","Geboortedatum","Date of birth"),
+  jn_langs:JL("Langues parlées","Gesproken talen","Languages spoken"),
+  jn_lic:JL("N° de carte de chauffeur (certificat de capacité)","Nr. chauffeurskaart (bekwaamheidsattest)","Driver card no. (certificate of competence)"),
+  jn_region:JL("Délivrée par","Uitgereikt door","Issued by"),
+  jn_reg_b:JL("Région de Bruxelles-Capitale","Brussels Hoofdstedelijk Gewest","Brussels-Capital Region"), jn_reg_f:JL("Flandre","Vlaanderen","Flanders"), jn_reg_w:JL("Wallonie","Wallonië","Wallonia"),
+  jn_dl:JL("N° de permis de conduire","Nr. rijbewijs","Driving licence no."),
+  jn_make:JL("Marque","Merk","Make"), jn_model:JL("Modèle","Model","Model"), jn_year:JL("Année","Bouwjaar","Year"), jn_color:JL("Couleur","Kleur","Colour"), jn_plate:JL("Plaque","Nummerplaat","Plate"),
+  jn_cat:JL("Classe proposée","Voorgestelde klasse","Proposed class"),
+  jn_exp:JL("Expérience comme chauffeur","Ervaring als chauffeur","Experience as a driver"),
+  jn_exp0:JL("Moins d'1 an","Minder dan 1 jaar","Under 1 year"), jn_exp1:JL("1 à 3 ans","1 tot 3 jaar","1 to 3 years"), jn_exp3:JL("Plus de 3 ans","Meer dan 3 jaar","Over 3 years"),
+  jn_docs_d:JL("Photos nettes ou PDF, 10 Mo maximum par fichier. Vos documents restent privés : seul Ritoova peut les voir.","Scherpe foto's of pdf, max. 10 MB per bestand. Uw documenten blijven privé: alleen Ritoova kan ze zien.","Sharp photos or PDF, 10 MB max per file. Your documents stay private: only Ritoova can see them."),
+  jn_d_photo:JL("Photo d'identité (visage)","Pasfoto (gezicht)","ID photo (face)"),
+  jn_d_lic_f:JL("Carte de chauffeur · recto","Chauffeurskaart · voorkant","Driver card · front"), jn_d_lic_b:JL("Carte de chauffeur · verso","Chauffeurskaart · achterkant","Driver card · back"),
+  jn_d_dl_f:JL("Permis de conduire · recto","Rijbewijs · voorkant","Driving licence · front"), jn_d_dl_b:JL("Permis de conduire · verso","Rijbewijs · achterkant","Driving licence · back"),
+  jn_d_reg:JL("Certificat d'immatriculation (carte grise)","Inschrijvingsbewijs (kentekenbewijs)","Vehicle registration certificate"),
+  jn_d_ins:JL("Attestation d'assurance (transport de personnes)","Verzekeringsattest (personenvervoer)","Insurance certificate (passenger transport)"),
+  jn_d_car:JL("Photo de la voiture","Foto van de wagen","Photo of the car"),
+  jn_choose:JL("Choisir un fichier","Bestand kiezen","Choose a file"), jn_change:JL("Changer","Wijzigen","Change"),
+  jn_c1:JL("Je certifie que ces informations et documents sont exacts et à jour.","Ik verklaar dat deze gegevens en documenten juist en actueel zijn.","I certify that this information and these documents are accurate and up to date."),
+  jn_c2:JL("J'accepte que Ritoova conserve ces documents pour vérifier ma candidature (voir la politique de confidentialité).","Ik ga ermee akkoord dat Ritoova deze documenten bewaart om mijn kandidatuur te controleren (zie privacybeleid).","I agree that Ritoova keeps these documents to check my application (see privacy policy)."),
+  jn_next:JL("Continuer","Verder","Continue"), jn_prev:JL("Retour","Terug","Back"), jn_send:JL("Envoyer ma candidature","Kandidatuur versturen","Send my application"),
+  jn_sending:JL("Envoi des documents… {i}/{n}","Documenten versturen… {i}/{n}","Uploading documents… {i}/{n}"),
+  jn_err_fields:JL("Remplissez les champs marqués d'une étoile.","Vul de velden met een sterretje in.","Fill in the fields marked with a star."),
+  jn_err_docs:JL("Ajoutez tous les documents obligatoires.","Voeg alle verplichte documenten toe.","Add all required documents."),
+  jn_err_consent:JL("Cochez les deux cases pour envoyer.","Vink beide vakjes aan om te versturen.","Tick both boxes to send."),
+  jn_err_file:JL("{f} : fichier trop lourd ou format non accepté (photo ou PDF, 10 Mo max).","{f}: bestand te groot of formaat niet aanvaard (foto of pdf, max. 10 MB).","{f}: file too large or format not accepted (photo or PDF, 10 MB max)."),
+  jn_err_send:JL("L'envoi a échoué. Vérifiez votre connexion et réessayez.","Versturen mislukt. Controleer uw verbinding en probeer opnieuw.","Sending failed. Check your connection and try again."),
+  jn_login_t:JL("Connectez-vous pour postuler","Log in om te solliciteren","Log in to apply"),
+  jn_login_d:JL("Votre candidature est liée à votre compte : vous suivez sa réponse et, une fois accepté, vous vous connectez au même endroit.","Uw kandidatuur is gekoppeld aan uw account: u volgt het antwoord en logt na aanvaarding op dezelfde plek in.","Your application is linked to your account: you follow the answer and, once accepted, log in at the same place."),
+  jn_pending_t:JL("Candidature reçue","Kandidatuur ontvangen","Application received"),
+  jn_pending_d:JL("Merci {n} ! Nous l'avons reçue le {d}. Nous vérifions vos documents et vous répondons sous 48 heures, ici et sur votre compte.","Bedankt {n}! We ontvingen ze op {d}. We controleren uw documenten en antwoorden binnen 48 uur, hier en in uw account.","Thank you {n}! We received it on {d}. We're checking your documents and will reply within 48 hours, here and in your account."),
+  jn_ok_t:JL("Bienvenue chez Ritoova","Welkom bij Ritoova","Welcome to Ritoova"),
+  jn_ok_d:JL("Votre candidature est acceptée. Ouvrez votre espace chauffeur, passez en service et recevez vos premières courses.","Uw kandidatuur is aanvaard. Open uw chauffeursruimte, ga in dienst en ontvang uw eerste ritten.","Your application is accepted. Open your driver space, go on duty and receive your first rides."),
+  jn_open_drv:JL("Ouvrir mon espace chauffeur","Mijn chauffeursruimte openen","Open my driver space"),
+  jn_no_t:JL("Candidature non retenue","Kandidatuur niet weerhouden","Application not accepted"),
+  jn_no_d:JL("Nous ne pouvons pas valider votre candidature pour le moment.","We kunnen uw kandidatuur momenteel niet aanvaarden.","We can't accept your application at the moment."),
+  jn_reason:JL("Motif","Reden","Reason"), jn_again:JL("Envoyer une nouvelle candidature","Nieuwe kandidatuur versturen","Send a new application"),
+  jn_cta_t:JL("Vous êtes chauffeur professionnel ?","Bent u professioneel chauffeur?","Are you a professional driver?"),
+  jn_cta_d:JL("Rejoignez Ritoova : 75 % du prix de chaque course, des clients qui paient à l'avance et vos horaires à vous.","Sluit u aan bij Ritoova: 75 % van de prijs van elke rit, klanten die vooraf betalen en uw eigen uren.","Join Ritoova: 75% of every fare, customers who pay ahead and your own hours."),
+  jn_server:JL("Les candidatures en ligne seront ouvertes au lancement du site.","Online kandidaturen openen bij de lancering van de site.","Online applications open when the site launches."),
+});
+const JDOCS=[["photo","jn_d_photo",1],["lic_f","jn_d_lic_f",1],["lic_b","jn_d_lic_b",1],["dl_f","jn_d_dl_f",1],["dl_b","jn_d_dl_b",1],["reg","jn_d_reg",1],["ins","jn_d_ins",1],["car","jn_d_car",0]];
+const JOIN={step:1,vals:{},files:{},langs:["fr"],err:"",busy:"",app:undefined,key:""};
+const JOK_TYPES=["image/jpeg","image/png","image/webp","image/heic","application/pdf"];
+async function joinLoad(){ if(!CLOUD||!sb||!me){ JOIN.app=null; return; }
+  const {data}=await sb.from("driver_applications").select("*").eq("user_id",ACC[me].uid).order("created_at",{ascending:false}).limit(1);
+  JOIN.app=(data&&data[0])||null; JOIN.key="";
+  if(JOIN.app&&JOIN.app.status==="accepted"&&myRole()!=="driver"&&myRole()!=="admin"){ const {data:u}=await sb.auth.getUser(); if(u&&u.user) await cloudLogin(u.user); } }
+function joinField(id,lab,{type="text",req=true,ac="off",ph="",opts=null,max=80,full=false}={}){
+  const v=JOIN.vals[id]??"", star=req?' <span class="req" aria-hidden="true">*</span>':"";
+  const ctl=opts?`<select id="jn-${id}" data-j="${id}" ${req?"required":""}>${opts.map(([k,l])=>`<option value="${k}" ${v===k?"selected":""}>${esc(l)}</option>`).join("")}</select>`
+    :`<input id="jn-${id}" data-j="${id}" type="${type}" autocomplete="${ac}" maxlength="${max}" ${ph?`placeholder="${esc(ph)}"`:""} value="${esc(v)}" ${req?"required":""} ${type==="email"?'spellcheck="false"':""}>`;
+  return `<div class="${full?"jfull":""}"><label for="jn-${id}">${lab}${star}</label>${ctl}</div>`; }
+function renderJoin(){
+  const root=$("join-root"); const a=me&&ACC[me];
+  const key=JSON.stringify([lang,me,JOIN.step,JOIN.err,JOIN.busy,JOIN.app&&[JOIN.app.id,JOIN.app.status],JOIN.app===undefined]);
+  if(root.dataset.k===key) return; root.dataset.k=key;
+  if(CLOUD&&me&&JOIN.app===undefined){ joinLoad().then(()=>render()); }
+  const intro=`<div class="jhero"><div class="stack" style="gap:14px"><span class="eyebrow">${t("jn_eyebrow")}</span><h1>${t("jn_title")}</h1><p class="lede">${t("jn_lede")}</p></div>
+    <div class="jben">${[1,2,3].map(i=>`<div class="sig"><b>${t("jn_b"+i)}</b><p class="muted small">${t("jn_b"+i+"d")}</p></div>`).join("")}</div></div>
+    <div class="grid2 jinfo"><div class="card"><h3>${t("jn_req")}</h3><ul class="jlist">${[1,2,3,4].map(i=>`<li>${t("jn_r"+i)}</li>`).join("")}</ul></div>
+      <div class="card"><h3>${t("jn_how")}</h3><ol class="jsteps">${[1,2,3].map(i=>`<li><span class="n28">${i}</span>${t("jn_h"+i)}</li>`).join("")}</ol></div></div>`;
+  let box="";
+  if(!CLOUD) box=`<p class="note">${t("jn_server")}</p>`;
+  else if(!me) box=`<h2>${t("jn_login_t")}</h2><p class="muted">${t("jn_login_d")}</p><div class="row"><button class="btn" id="jn-signup">${t("acc_signup")}</button><button class="btn ghost" id="jn-login">${t("acc_login")}</button></div>`;
+  else if(JOIN.app===undefined) box=`<div class="ck-busy"><span class="spin" aria-hidden="true"></span></div>`;
+  else if(myRole()==="driver"||(JOIN.app&&JOIN.app.status==="accepted")) box=`<span class="chip ok" style="align-self:flex-start">✓</span><h2>${t("jn_ok_t")}</h2><p class="muted">${t("jn_ok_d")}</p><button class="btn big" id="jn-drv">${t("jn_open_drv")}</button>`;
+  else if(JOIN.app&&JOIN.app.status==="pending") box=`<span class="chip wait" style="align-self:flex-start">48 h</span><h2>${t("jn_pending_t")}</h2><p class="muted">${esc(t("jn_pending_d",{n:JOIN.app.first,d:new Date(JOIN.app.created_at).toLocaleDateString(LOC[lang],{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}))}</p>`;
+  else if(JOIN.app&&JOIN.app.status==="refused"&&!JOIN.retry) box=`<span class="chip bad" style="align-self:flex-start">✕</span><h2>${t("jn_no_t")}</h2><p class="muted">${t("jn_no_d")}</p>${JOIN.app.admin_note?`<p class="note"><b>${t("jn_reason")} :</b> ${esc(JOIN.app.admin_note)}</p>`:""}<button class="btn ghost" id="jn-again">${t("jn_again")}</button>`;
+  else box=joinForm(a);
+  root.innerHTML=intro+`<div class="card raised jform" id="jform">${box}</div>`;
+  const g=id=>$(id); g("jn-signup")&&(g("jn-signup").onclick=()=>openAuth(()=>{ JOIN.app=undefined; render(); },"jn_login_t","signup"));
+  g("jn-login")&&(g("jn-login").onclick=()=>openAuth(()=>{ JOIN.app=undefined; render(); },"jn_login_t"));
+  g("jn-drv")&&(g("jn-drv").onclick=()=>go("driver"));
+  g("jn-again")&&(g("jn-again").onclick=()=>{ JOIN.retry=true; JOIN.step=1; JOIN.key=""; root.dataset.k=""; render(); });
+  wireJoin();
+}
+function joinForm(a){
+  if(!JOIN.vals.__init&&a){ Object.assign(JOIN.vals,{first:a.first||"",last:a.last||"",address:a.address||"",phone:a.phone||"",email:me,region:"bxl",cat:"business",exp:"1",__init:1}); }
+  const st=JOIN.step, bar=`<div class="jbar" role="list">${[1,2,3].map(i=>`<div role="listitem" class="${i<=st?"on":""}"><b>${i}</b><span>${t("jn_s"+i)}</span></div>`).join("")}</div>`;
+  let body="";
+  if(st===1) body=`<div class="jgrid">${joinField("first",t("acc_first"),{ac:"given-name"})}${joinField("last",t("acc_last"),{ac:"family-name"})}
+      ${joinField("birth",t("jn_birth"),{type:"date",ac:"bday"})}${joinField("phone",t("acc_phone"),{type:"tel",ac:"tel",ph:"+32 4.. .. .. .."})}
+      ${joinField("address",t("acc_addr"),{ac:"street-address",ph:t("acc_addr_ph"),full:true,max:120})}${joinField("email",t("acc_email"),{type:"email",ac:"email",full:true})}</div>
+    <div><label>${t("jn_langs")}</label><div class="pills" role="group" aria-label="${esc(t("jn_langs"))}">${[["fr","Français"],["nl","Nederlands"],["en","English"],["de","Deutsch"],["es","Español"],["ar","العربية"],["tr","Türkçe"],["it","Italiano"]].map(([k,l])=>`<button type="button" data-lg="${k}" aria-pressed="${JOIN.langs.includes(k)}">${l}</button>`).join("")}</div></div>`;
+  if(st===2) body=`<div class="jgrid">${joinField("lic",t("jn_lic"),{full:true,max:40})}${joinField("region",t("jn_region"),{opts:[["bxl",t("jn_reg_b")],["vl",t("jn_reg_f")],["wal",t("jn_reg_w")]]})}${joinField("dl",t("jn_dl"),{max:30})}
+      ${joinField("make",t("jn_make"),{ph:"Toyota",max:30})}${joinField("model",t("jn_model"),{ph:"Camry Hybrid",max:40})}${joinField("year",t("jn_year"),{type:"number",ph:"2022",max:4})}${joinField("color",t("jn_color"),{req:false,ph:"Noir",max:20})}
+      ${joinField("plate",t("jn_plate"),{ph:"1-ABC-123",max:12})}${joinField("cat",t("jn_cat"),{opts:CAT_KEYS.map(k=>[k,CATS[k].name+" · "+CATS[k].model])})}${joinField("exp",t("jn_exp"),{opts:[["0",t("jn_exp0")],["1",t("jn_exp1")],["3",t("jn_exp3")]]})}</div>`;
+  if(st===3) body=`<p class="small muted">${t("jn_docs_d")}</p><div class="jdocs">${JDOCS.map(([k,lab,req])=>{ const f=JOIN.files[k];
+      return `<label class="jdoc ${f?"has":""}" for="jf-${k}"><span class="jth">${f&&f.url?`<img src="${f.url}" alt="" width="56" height="56">`:f?'<span class="pdf">PDF</span>':'<span class="plus" aria-hidden="true">+</span>'}</span>
+        <span class="jdl"><b>${t(lab)}${req?' <span class="req" aria-hidden="true">*</span>':` <span class="opt">(${t("acc_opt")})</span>`}</b><span class="small muted">${f?esc(f.file.name):t("jn_choose")}</span></span>
+        <input type="file" id="jf-${k}" data-f="${k}" accept="image/*,application/pdf" class="sr"></label>`; }).join("")}</div>
+    <label class="check small"><input type="checkbox" id="jn-c1" ${JOIN.vals.c1?"checked":""}><span>${t("jn_c1")}</span></label>
+    <label class="check small"><input type="checkbox" id="jn-c2" ${JOIN.vals.c2?"checked":""}><span>${t("jn_c2")}</span></label>`;
+  return `<h2>${t("jn_title")}</h2>${bar}${JOIN.err?`<p class="err" role="alert">${esc(JOIN.err)}</p>`:""}<form id="jn-form" novalidate class="stack" style="gap:16px">${body}
+    <div class="row between jnav">${st>1?`<button type="button" class="btn ghost" id="jn-prev">${t("jn_prev")}</button>`:"<span></span>"}
+      ${JOIN.busy?`<button type="button" class="btn" disabled><span class="spin" aria-hidden="true"></span> ${esc(JOIN.busy)}</button>`:`<button type="submit" class="btn big">${st<3?t("jn_next"):t("jn_send")}</button>`}</div></form>`;
+}
+function wireJoin(){
+  const f=$("jn-form"); if(!f) return; const root=$("join-root");
+  f.querySelectorAll("[data-j]").forEach(i=>i.addEventListener("input",()=>{ JOIN.vals[i.dataset.j]=i.value; }));
+  f.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>{ const k=b.dataset.lg; JOIN.langs=JOIN.langs.includes(k)?JOIN.langs.filter(x=>x!==k):[...JOIN.langs,k]; b.setAttribute("aria-pressed",JOIN.langs.includes(k)); });
+  f.querySelectorAll("[data-f]").forEach(i=>i.onchange=()=>{ const file=i.files&&i.files[0], k=i.dataset.f; if(!file) return;
+    const lab=t(JDOCS.find(d=>d[0]===k)[1]);
+    if(file.size>10485760||!(JOK_TYPES.includes(file.type)||/\.(heic|jpe?g|png|webp|pdf)$/i.test(file.name))){ JOIN.err=t("jn_err_file",{f:lab}); root.dataset.k=""; return render(); }
+    const old=JOIN.files[k]; if(old&&old.url) URL.revokeObjectURL(old.url);
+    JOIN.files[k]={file,url:file.type.startsWith("image/")&&file.type!=="image/heic"?URL.createObjectURL(file):""}; JOIN.err=""; root.dataset.k=""; render(); });
+  ["c1","c2"].forEach(c=>{ const x=$("jn-"+c); if(x) x.onchange=()=>{ JOIN.vals[c]=x.checked; }; });
+  const prev=$("jn-prev"); if(prev) prev.onclick=()=>{ JOIN.step--; JOIN.err=""; root.dataset.k=""; render(); $("jform").scrollIntoView({block:"start",behavior:"smooth"}); };
+  f.onsubmit=async e=>{ e.preventDefault(); const v=JOIN.vals, need={1:["first","last","birth","phone","address","email"],2:["lic","dl","make","model","year","plate"]}[JOIN.step];
+    if(need){ const miss=need.find(k=>!(v[k]||"").toString().trim()); if(miss){ JOIN.err=t("jn_err_fields"); root.dataset.k=""; render(); const el=$("jn-"+miss); if(el) el.focus(); return; }
+      if(JOIN.step===1&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)){ JOIN.err=t("acc_err_email"); root.dataset.k=""; return render(); }
+      JOIN.step++; JOIN.err=""; root.dataset.k=""; render(); $("jform").scrollIntoView({block:"start",behavior:"smooth"}); return; }
+    if(JDOCS.some(([k,,req])=>req&&!JOIN.files[k])){ JOIN.err=t("jn_err_docs"); root.dataset.k=""; return render(); }
+    if(!v.c1||!v.c2){ JOIN.err=t("jn_err_consent"); root.dataset.k=""; return render(); }
+    await joinSend(); };
+}
+async function joinSend(){
+  const root=$("join-root"), uid=ACC[me].uid, v=JOIN.vals, list=JDOCS.filter(([k])=>JOIN.files[k]), docs={};
+  try{
+    for(let i=0;i<list.length;i++){ const [k]=list[i], file=JOIN.files[k].file, ext=((file.name.split(".").pop()||"bin").toLowerCase()).replace(/[^a-z0-9]/g,"").slice(0,5)||"bin";
+      JOIN.busy=t("jn_sending",{i:i+1,n:list.length}); root.dataset.k=""; render();
+      const path=`${uid}/${Date.now()}-${k}.${ext}`;
+      const {error}=await sb.storage.from("driver-docs").upload(path,file,{upsert:false,contentType:file.type||undefined}); if(error) throw error; docs[k]=path; }
+    const row={user_id:uid,first:v.first.trim(),last:v.last.trim(),birth:v.birth||null,address:v.address.trim(),phone:v.phone.trim(),email:v.email.trim().toLowerCase(),
+      licence_no:v.lic.trim(),licence_region:{bxl:"Bruxelles",vl:"Flandre",wal:"Wallonie"}[v.region||"bxl"],driving_licence_no:v.dl.trim(),
+      car_make:v.make.trim(),car_model:v.model.trim(),car_year:parseInt(v.year,10)||null,car_plate:v.plate.trim().toUpperCase(),car_color:(v.color||"").trim()||null,cat:v.cat||"business",
+      languages:JOIN.langs.join(","),experience:v.exp||null,docs};
+    const {data,error}=await sb.from("driver_applications").insert(row).select().single(); if(error) throw error;
+    JOIN.app=data; JOIN.retry=false; JOIN.busy=""; JOIN.err=""; JOIN.step=1; Object.values(JOIN.files).forEach(f=>f.url&&URL.revokeObjectURL(f.url)); JOIN.files={};
+    root.dataset.k=""; render(); $("jform").scrollIntoView({block:"start",behavior:"smooth"});
+  }catch(e){ console.warn(e); JOIN.busy=""; JOIN.err=/duplicate|one_pending/.test(e.message||"")?t("jn_pending_t"):t("jn_err_send"); root.dataset.k=""; render(); }
+}
+
+/* ---------- Admin : candidatures et accès chauffeurs ---------- */
+const ADM={apps:null,accts:null,loading:false,open:null};
+async function admLoad(){ if(!CLOUD||!sb||myRole()!=="admin"||ADM.loading) return; ADM.loading=true;
+  const [{data:apps},{data:accts}]=await Promise.all([sb.from("driver_applications").select("*").order("created_at",{ascending:false}).limit(200),sb.rpc("admin_driver_accounts")]);
+  ADM.apps=apps||[]; ADM.accts=accts||[]; ADM.loading=false; lastSig=""; render(true); }
+const appChip=s=>s==="pending"?'<span class="chip wait">À examiner</span>':s==="accepted"?'<span class="chip ok">Accepté</span>':'<span class="chip bad">Refusé</span>';
+function renderAdmApps(){
+  const el=$("adm-apps"); if(!el) return;
+  if(!CLOUD){ el.innerHTML=""; return; }
+  if(ADM.apps===null){ el.innerHTML=`<h3>Candidatures chauffeurs</h3><p class="muted small">Chargement…</p>`; admLoad(); return; }
+  const pend=ADM.apps.filter(a=>a.status==="pending"), other=ADM.apps.filter(a=>a.status!=="pending").slice(0,12);
+  const card=a=>`<div class="dcard appc"><div class="row between"><b>${esc(a.first)} ${esc(a.last)}</b>${appChip(a.status)}</div>
+    <span class="small muted">${new Date(a.created_at).toLocaleString("fr-BE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} · ${esc(CATS[a.cat]?CATS[a.cat].name:a.cat)} · ${esc(a.car_make)} ${esc(a.car_model)} · ${esc(a.car_plate)}</span>
+    <button class="btn ${a.status==="pending"?"":"ghost "}small" data-app="${a.id}">${a.status==="pending"?"Examiner":"Voir"}</button></div>`;
+  el.innerHTML=`<div class="row between"><h3>Candidatures chauffeurs ${pend.length?`<span class="chip wait">${pend.length} à examiner</span>`:""}</h3><button class="btn ghost small" id="adm-reload">Actualiser</button></div>
+    ${pend.length?`<div class="grid3">${pend.map(card).join("")}</div>`:`<p class="muted small">Aucune candidature en attente. Le lien à partager : <b>${esc(SITE_URL)}#devenir-chauffeur</b></p>`}
+    ${other.length?`<details class="opts"><summary>Déjà traitées (${other.length})</summary><div class="in"><div class="grid3">${other.map(card).join("")}</div></div></details>`:""}`;
+  $("adm-reload").onclick=()=>{ ADM.apps=null; renderAdmApps(); };
+  el.querySelectorAll("[data-app]").forEach(b=>b.onclick=()=>openApp(+b.dataset.app));
+}
+async function openApp(id){
+  const a=ADM.apps.find(x=>x.id===id); if(!a) return;
+  const old=$("appdlg"); if(old) old.remove();
+  const bg=document.createElement("div"); bg.className="authbg"; bg.id="appdlg";
+  const urls={}; await Promise.all(Object.entries(a.docs||{}).map(async([k,p])=>{ const {data}=await sb.storage.from("driver-docs").createSignedUrl(p,600); urls[k]=data&&data.signedUrl; }));
+  const row=(l,v)=>v?`<tr><td class="muted">${l}</td><td>${esc(v)}</td></tr>`:"";
+  const age=a.birth?Math.floor((Date.now()-Date.parse(a.birth))/31557600000):null;
+  bg.innerHTML=`<div class="card raised authcard appdlg" role="dialog" aria-modal="true" aria-label="Candidature">
+    <div class="row between"><div><span class="eyebrow">Candidature n° ${a.id}</span><h2>${esc(a.first)} ${esc(a.last)}</h2></div><button class="x" id="app-x" aria-label="Fermer">✕</button></div>
+    ${appChip(a.status)}
+    <table class="rc"><tbody>${row("Né(e) le",a.birth?new Date(a.birth).toLocaleDateString("fr-BE")+(age!=null?` (${age} ans)`:""):"")}${row("Adresse",a.address)}${row("Téléphone",a.phone)}${row("E-mail",a.email)}${row("Langues",(a.languages||"").toUpperCase().replace(/,/g,", "))}
+      ${row("Carte de chauffeur",a.licence_no+" · "+a.licence_region)}${row("Permis",a.driving_licence_no)}${row("Voiture",`${a.car_make} ${a.car_model}${a.car_year?" ("+a.car_year+")":""}${a.car_color?" · "+a.car_color:""}`)}${row("Plaque",a.car_plate)}
+      ${row("Classe demandée",CATS[a.cat]?CATS[a.cat].name:a.cat)}${row("Expérience",{0:"Moins d'1 an",1:"1 à 3 ans",3:"Plus de 3 ans"}[a.experience]||"")}</tbody></table>
+    <h3>Documents</h3><div class="appdocs">${JDOCS.map(([k,lab])=>{ const u=urls[k]; if(!a.docs||!a.docs[k]) return `<div class="appdoc none"><span class="small muted">${tFR(lab)} : non fourni</span></div>`;
+      const pdf=/\.pdf$/i.test(a.docs[k]); return `<a class="appdoc" href="${u||"#"}" target="_blank" rel="noopener">${!pdf&&u?`<img src="${u}" alt="${esc(tFR(lab))}" loading="lazy">`:'<span class="pdf">PDF</span>'}<span class="small">${tFR(lab)}</span></a>`; }).join("")}</div>
+    <p class="small muted">Liens valables 10 minutes. Vérifiez que les noms, les dates de validité et la plaque correspondent.</p>
+    ${a.status==="pending"?`<div class="stack appdec"><h3>Décision</h3>
+      <div class="row" style="gap:10px;align-items:end;flex-wrap:wrap"><div style="flex:1;min-width:150px"><label for="ad-name">Nom affiché aux clients</label><input id="ad-name" value="${esc(a.first+" "+(a.last||"").slice(0,1)+".")}" maxlength="30"></div>
+        <div style="width:150px"><label for="ad-cat">Classe</label><select id="ad-cat">${CAT_KEYS.map(k=>`<option value="${k}" ${k===a.cat?"selected":""}>${CATS[k].name}</option>`).join("")}</select></div>
+        <div style="width:140px"><label for="ad-plate">Plaque</label><input id="ad-plate" value="${esc(a.car_plate)}" maxlength="12"></div></div>
+      <button class="btn ok big" id="ad-ok">Accepter et créer l'accès chauffeur</button>
+      <div><label for="ad-note">Motif du refus (visible par le candidat)</label><input id="ad-note" maxlength="200" placeholder="Ex. carte de chauffeur expirée…"></div>
+      <button class="btn bad" id="ad-no">Refuser</button></div>`:a.admin_note?`<p class="note">Note : ${esc(a.admin_note)}</p>`:""}</div>`;
+  document.body.append(bg);
+  const close=()=>{ bg.remove(); document.removeEventListener("keydown",k); }, k=e=>{ if(e.key==="Escape") close(); };
+  document.addEventListener("keydown",k); bg.onclick=e=>{ if(e.target===bg) close(); }; $("app-x").onclick=close; $("app-x").focus();
+  const decide=async ok=>{ const btn=$(ok?"ad-ok":"ad-no"); if(!ok&&!$("ad-note").value.trim()){ toast("Indiquez le motif du refus"); $("ad-note").focus(); return; }
+    btn.disabled=true; btn.textContent=ok?"Création de l'accès…":"Envoi…";
+    const {data,error}=await sb.rpc("review_application",{p_id:a.id,p_accept:ok,p_note:ok?null:$("ad-note").value.trim(),p_cat:ok?$("ad-cat").value:null,p_plate:ok?$("ad-plate").value.trim():null,p_name:ok?$("ad-name").value.trim():null});
+    if(error){ toast(error.message); btn.disabled=false; btn.textContent=ok?"Accepter et créer l'accès chauffeur":"Refuser"; return; }
+    close(); toast(ok?`Chauffeur ${data} créé : il peut se connecter à l'espace chauffeur`:"Candidature refusée"); ADM.apps=null; await cloudPull(); render(); };
+  if($("ad-ok")){ $("ad-ok").onclick=()=>decide(true); $("ad-no").onclick=()=>decide(false); }
+}
+function admDriverAccess(d){ if(!CLOUD||!ADM.accts) return ""; const acc=ADM.accts.find(x=>x.driver_id===d.id);
+  return acc?`<span class="small muted">Compte : ${esc(acc.email||"")}</span><button class="btn ghost small" data-revoke="${d.id}">Retirer l'accès</button>`:`<span class="small muted">Aucun compte lié</span>`; }
+function wireRevoke(){ document.querySelectorAll("[data-revoke]").forEach(b=>b.onclick=()=>{
+  if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Confirmer le retrait ?"; b.classList.add("bad"); setTimeout(()=>{ if(b.isConnected){ b.dataset.armed=""; b.textContent="Retirer l'accès"; b.classList.remove("bad"); } },4000); return; }
+  sb.rpc("revoke_driver",{p_driver:b.dataset.revoke}).then(({error})=>{ if(error) return toast(error.message); toast("Accès retiré"); ADM.apps=null; cloudPull().then(()=>render()); }); }); }
 
 Object.assign(T,{
   acc_first:L5("Prénom","Voornaam","First name","Vorname","Nombre"),
@@ -3081,16 +3340,17 @@ function render(tick){
   staticText();
   document.querySelectorAll("nav.main button").forEach(b=>{ if(b.dataset.view===view) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   
-  ["home","airport","tour","plans","account","legal","driver","admin"].forEach(n=>$("view-"+n).hidden=n!==view); renderAcctBtn(); mapNotice();
+  ["home","airport","tour","plans","account","legal","driver","admin","join"].forEach(n=>$("view-"+n).hidden=n!==view); renderAcctBtn(); mapNotice();
   const staff=["driver","admin"].includes(view); $("ai-fab").hidden=staff; if(staff) $("ai").hidden=true;
-  ({home:renderHome,airport:renderAirport,tour:renderTour,plans:renderPlans,account:renderAccount,legal:renderLegal,driver:renderDriver,admin:renderAdmin})[view]();
+  ({home:renderHome,airport:renderAirport,tour:renderTour,plans:renderPlans,account:renderAccount,legal:renderLegal,driver:renderDriver,admin:renderAdmin,join:renderJoin})[view]();
   if(tick&&focusId&&$(focusId)) $(focusId).focus();
 }
-const ROUTES_H={chauffeur:"driver",driver:"driver",admin:"admin"};
-function go(v){ if(v==="plans"&&!FEAT.plans) v="home"; view=v; try{ const h=v==="driver"?"#chauffeur":v==="admin"?"#admin":""; if(location.hash!==h) history.replaceState(null,"",location.pathname+location.search+h); }catch(e){} render(); window.scrollTo({top:0}); }
+const ROUTES_H={chauffeur:"driver",driver:"driver",admin:"admin","devenir-chauffeur":"join",rejoindre:"join",join:"join"};
+function go(v){ if(v==="plans"&&!FEAT.plans) v="home"; view=v; try{ const h=v==="driver"?"#chauffeur":v==="admin"?"#admin":v==="join"?"#devenir-chauffeur":""; if(location.hash!==h) history.replaceState(null,"",location.pathname+location.search+h); }catch(e){} render(); window.scrollTo({top:0}); }
 function routeHash(){ const v=ROUTES_H[(location.hash||"").slice(1).toLowerCase()]; if(v&&view!==v){ view=v; render(); } }
 window.addEventListener("hashchange",routeHash);
 document.querySelectorAll("nav.main button").forEach(b=>b.onclick=()=>{ if(b.dataset.view==="home") ui.mode="course"; go(b.dataset.view); });
+$("jcta-btn").onclick=()=>go("join");
 $("logo").onclick=()=>{ ui.mode="course"; go("home"); };
 $("acct-btn").onclick=()=>go("account");
 $("lang").value=lang;
