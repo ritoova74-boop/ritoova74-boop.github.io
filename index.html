@@ -1274,7 +1274,9 @@ async function probeMaps(){
   RM.g=null; RM.gErr=""; RM.gjs=false; RM.ok=null;
   const k=gmKey();
   if(k&&!RM.gjsBad){
-    try{ RM.g=await gmSessions(k); RM.gk=k; }catch(e){ RM.g=null; RM.gErr=String((e&&e.message)||e); }
+    // Clé démo : Map Tiles API refusée. On le retient 7 jours pour ne pas refaire 6 appels en échec à chaque visite.
+    let noTiles=false; try{ const n=JSON.parse(localStorage.getItem("ritoova-notiles")||"null"); noTiles=!!n&&n.k===k.slice(-6)&&Date.now()-n.t<7*864e5; }catch(e){}
+    if(!noTiles){ try{ RM.g=await gmSessions(k); RM.gk=k; }catch(e){ RM.g=null; RM.gErr=String((e&&e.message)||e); if(/denied|403|not authorized|not enabled/i.test(RM.gErr)) try{ localStorage.setItem("ritoova-notiles",JSON.stringify({k:k.slice(-6),t:Date.now()})); }catch(x){} } }
     if(RM.g&&await ensureML()){ RM.ok=true; }
     else{ RM.g=null; if(await loadGoogleJS(k)&&!RM.gjsBad){ RM.gjs=true; RM.ok=true; } } }
   if(!RM.ok){ // repli gratuit : OpenStreetMap
