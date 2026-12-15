@@ -53,3 +53,15 @@ Pour passer en réel, remplir les 3 constantes en haut du bloc « v7 » dans `in
 ## Pages légales
 
 Bas de page > Conditions générales, Confidentialité, Cookies, Mentions légales. Les passages surlignés `[à compléter]` (société, BCE, TVA, adresse, e-mail, licence, frais d'annulation) doivent être remplis avant le lancement.
+
+## Serveur (Supabase)
+
+Comptes, courses et chauffeurs sont partagés entre tous les appareils grâce à Supabase (gratuit).
+
+- Projet : `rplbywrrophucvqovaao` (région Europe). URL et clé publishable : constantes `SUPABASE_URL` et `SUPABASE_KEY` dans `index.html`. La clé publishable peut être publique : la sécurité vient des règles RLS.
+- Structure de la base : `supabase/schema.sql` (tables `profiles`, `drivers`, `rides`, fonction `save_ride`, temps réel). Déjà exécuté.
+- Rôles : un compte est `client` à l'inscription. Pour faire un admin ou lier un chauffeur à une voiture, dans Supabase > SQL Editor :
+  - `update public.profiles set role = 'admin' where email = 'ADRESSE';`
+  - `update public.profiles set role = 'driver', driver_id = 'd1' where email = 'ADRESSE';`
+- Espace chauffeur : adresse du site + `#chauffeur`. Admin : adresse du site + `#admin`. Les deux demandent une connexion avec le bon rôle.
+- E-mails (confirmation d'inscription, mot de passe oublié) : envoyés par Supabase. L'envoi intégré est limité à quelques e-mails par heure : avant le lancement, brancher un vrai service d'envoi (Authentication > Emails > SMTP Settings) et traduire les modèles d'e-mails.
