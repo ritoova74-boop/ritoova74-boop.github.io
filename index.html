@@ -37,7 +37,8 @@ a{color:var(--amber)}
 .grad{background:linear-gradient(92deg,#fff 10%,var(--amber-hi) 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:rgba(7,9,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:18px;padding-block:12px}
+header .wrap{display:flex;align-items:center;gap:18px;padding-block:12px;min-height:62px}
+.acct{min-width:44px;min-height:36px}
 .logo{height:30px;width:auto;flex:none;cursor:pointer}
 .navscroll{overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
 .navscroll::-webkit-scrollbar{display:none}
@@ -459,6 +460,23 @@ mark.todo{background:var(--amber-glow);color:var(--amber);border-radius:5px;padd
 .typing{display:inline-flex;gap:4px;padding:4px 2px} .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1.2s infinite} .typing i:nth-child(2){animation-delay:.15s} .typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 /* ---- Finitions lancement ---- */
+.skip{position:fixed;left:12px;top:-60px;z-index:50;background:var(--amber);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:calc(10px + env(safe-area-inset-top,0px))}
+main:focus{outline:none}
+button,a,.btn,input,select,label{touch-action:manipulation}
+html{-webkit-tap-highlight-color:transparent}
+.authbg,.sheet-bg,.ai .msgs,.sugg{overscroll-behavior:contain}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.offline{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:40;background:var(--bad);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.wake{font-size:12px;color:var(--ok)}
+/* Téléphone : le formulaire de réservation arrive dans le premier écran */
+@media (max-width:600px){
+  .hero canvas.bg{height:200px!important} .hero .shade{height:200px!important}
+  .hero-copy{margin-top:-56px!important;gap:10px!important} .hero-copy .lede{display:none}
+  .hero h1{font-size:34px}
+  .hero .wrap.hgrid{gap:18px!important;padding-bottom:28px!important}
+}
+#driver-side:empty,#driver-nav:empty{display:none}
 @media (max-width:700px){
   .ai-fab{padding:8px!important;border-radius:50%} .ai-fab>span:not(.ai-av){display:none}
   .ai-fab.away{transform:translateY(140%);opacity:0;pointer-events:none}
@@ -475,6 +493,7 @@ mark.todo{background:var(--amber-glow);color:var(--amber);border-radius:5px;padd
 .contact{display:flex;gap:10px;flex-wrap:wrap}
 </style>
 
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="bar">
   <div class="wrap">
     <svg class="logo" id="logo" viewBox="6.5 22 281.5 96" role="img" aria-label="Ritoova">
@@ -492,7 +511,7 @@ mark.todo{background:var(--amber-glow);color:var(--amber);border-radius:5px;padd
       <button data-view="tour" data-i="nav_tour"></button>
     </nav></div>
     <div class="hright">
-      <button type="button" class="acct out" id="acct-btn"></button>
+      <button type="button" class="acct out" id="acct-btn">Se connecter</button>
       <select class="lang" id="lang" aria-label="Langue · Taal · Language · Sprache · Idioma">
         <option value="fr">FR · Français</option><option value="nl">NL · Nederlands</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="es">ES · Español</option>
       </select>
@@ -500,6 +519,7 @@ mark.todo{background:var(--amber-glow);color:var(--amber);border-radius:5px;padd
   </div>
 </header>
 
+<main id="main" tabindex="-1">
 <section class="view" id="view-home">
   <div class="hero">
     <canvas class="bg" id="car3d" aria-label="3D"></canvas>
@@ -616,6 +636,7 @@ mark.todo{background:var(--amber-glow);color:var(--amber);border-radius:5px;padd
   <div class="wrap"><div class="band stack" style="gap:24px;padding-top:36px" id="admin-root"></div></div>
 </section>
 
+</main>
 <footer><div class="wrap row between"><span data-i="footer"></span><nav class="flinks" aria-label="Informations légales"><button type="button" data-legal="cgv" data-i="lg_cgv"></button><button type="button" data-legal="privacy" data-i="lg_privacy"></button><button type="button" data-legal="cookies" data-i="lg_cookies"></button><button type="button" data-legal="mentions" data-i="lg_mentions"></button></nav><span>Bruxelles · Vlaanderen · Wallonie · Europe</span></div></footer>
 
 <button class="ai-fab" id="ai-fab" aria-expanded="false"><span class="ai-av" aria-hidden="true"></span><span data-i="ai_fab"></span></button>
@@ -625,7 +646,7 @@ mark.todo{background:var(--amber-glow);color:var(--amber);border-radius:5px;padd
   <div class="chips" id="ai-chips"></div>
   <form id="ai-form"><input id="ai-in" autocomplete="off"><button class="btn" id="ai-send" type="submit" data-i="ai_send"></button></form>
 </div>
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1495,7 +1516,7 @@ function setStatus(r,s){ const d=S.drivers.find(x=>x.id===r.driver); r.status=s;
   save(); render(); }
 function cancelRide(id){ const r=rideById(id); if(r&&["searching","nodriver","accepted"].includes(r.status)){ r.status="cancelled"; r.offerTo=null; } S.current=null; save(); render(); }
 function retry(id){ const r=rideById(id); r.queue=buildQueue(r); r.offerIdx=-1; r.status="searching"; offerNext(r); save(); render(); }
-setInterval(()=>{ let ch=false; S.rides.forEach(r=>{ if(r.status==="searching"&&r.offerTo&&Date.now()>r.offerExp&&(!CLOUD||r.user===me||myRole()==="admin")){ offerNext(r); ch=true; } }); if(ch) save(); render(true); },1000);
+setInterval(()=>{ let ch=false; S.rides.forEach(r=>{ if(r.status==="searching"&&r.offerTo&&Date.now()>r.offerExp+(CLOUD?8000:0)&&(!CLOUD||r.user===me||myRole()==="admin")){ offerNext(r); ch=true; } }); if(ch) save(); render(true); },1000);
 
 let audio; document.addEventListener("pointerdown",()=>{ try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} },{once:true});
 function beep(){ if(!audio) return; try{ [0,.22,.44].forEach(tm=>{ const o=audio.createOscillator(),g=audio.createGain(); o.frequency.value=tm?1046:784; g.gain.setValueAtTime(.14,audio.currentTime+tm); g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+tm+.18); o.connect(g).connect(audio.destination); o.start(audio.currentTime+tm); o.stop(audio.currentTime+tm+.2); }); }catch(e){} }
@@ -1654,7 +1675,7 @@ function bookingCard(el,lockMode){
     :`<div class="row" style="align-items:end"><div style="flex:1;min-width:170px"><label>${t("when")}</label><div class="seg" role="group"><button data-when="now" aria-pressed="${ui.when==="now"}">${t("now")}</button><button data-when="later" aria-pressed="${ui.when==="later"}">${t("later")}</button></div></div>
       ${ui.when==="later"?`<div style="width:110px"><label for="f-time">${t("time")}</label><input id="f-time" type="time" value="${ui.time}"></div>`:""}${paxSel}</div>`;
   const tooMany=+ui.pax>CATS[ui.cat].seats;
-  const trainRow=ui.mode==="course"&&isStation(req.from)?`<div><label for="f-train">${ICONS.train.replace('width="22" height="22"','width="14" height="14" style="vertical-align:-2px;margin-right:4px"')}${t("train")}</label><input id="f-train" data-keep="1" maxlength="20" value="${esc(ui.train)}" placeholder="Eurostar 9116"><p class="small muted" style="margin-top:6px">${t("train_note")}</p></div>`:"";
+  const trainRow=ui.mode==="course"&&isStation(req.from)?`<div><label for="f-train">${ICONS.train.replace('width="22" height="22"','width="14" height="14" style="vertical-align:-2px;margin-right:4px"')}${t("train")}</label><input id="f-train" data-keep="1" maxlength="20" autocomplete="off" spellcheck="false" value="${esc(ui.train)}" placeholder="Eurostar 9116"><p class="small muted" style="margin-top:6px">${t("train_note")}</p></div>`:"";
   el.innerHTML=`${lockMode?"":`<div class="tabs" role="group">${["course","airport","tour"].map(k=>`<button data-mode="${k}" aria-pressed="${ui.mode===k}">${t("tab_"+k)}</button>`).join("")}</div>`}
     ${fields}${trainRow}${whenRow}
     <div><label>${t("vehicle")}</label><div class="cats">${cats}</div></div>
@@ -1761,7 +1782,7 @@ function renderDriver(){
   const d=S.drivers.find(x=>x.id===S.me); if(!d){ $("driver-panel").innerHTML=`<p class="muted">Aucune voiture n'est liée à ce compte. Demandez à l'administrateur.</p>`; return; }
   let offer=pendingFor(d.id); const active=S.rides.find(r=>r.driver===d.id&&ACTIVE.includes(r.status));
   if(offer&&active&&CLOUD){ respond(offer.id,false); offer=null; }  // déjà en course : la demande passe au suivant
-  if(CLOUD&&myRole()==="driver") driverGeo(d.online);
+  if(CLOUD&&myRole()==="driver") driverGeo(d.online); keepAwake(!!d.online);
   let main="";
   if(offer){ const left=Math.max(0,(offer.offerExp-Date.now())/1000);
     main=`<div class="alert" role="alert"><div class="row between"><span class="chip wait">${typeFR(offer.type)} · ${CATS[offer.cat].name}${offer.scheduled?" · "+esc(offer.when||""):""}</span><span class="small muted">${Math.ceil(left)} s pour répondre</span></div>
@@ -2320,6 +2341,7 @@ Object.assign(T,{
   au_confirm_d:L5("Nous avons envoyé un lien à {m}. Cliquez dessus pour activer votre compte, puis connectez-vous.","We hebben een link gestuurd naar {m}. Klik erop om uw account te activeren en log daarna in.","We sent a link to {m}. Click it to activate your account, then log in.","Wir haben einen Link an {m} gesendet. Klicken Sie darauf, um Ihr Konto zu aktivieren, und melden Sie sich dann an.","Hemos enviado un enlace a {m}. Haga clic para activar su cuenta y luego inicie sesión."),
   au_unconfirmed:L5("Votre adresse e-mail n'est pas encore confirmée. Cliquez sur le lien reçu par e-mail.","Uw e-mailadres is nog niet bevestigd. Klik op de link in de e-mail.","Your email isn't confirmed yet. Click the link in the email.","Ihre E-Mail ist noch nicht bestätigt. Klicken Sie auf den Link in der E-Mail.","Su correo aún no está confirmado. Haga clic en el enlace del correo."),
   au_rate:L5("Trop de tentatives. Réessayez dans quelques minutes.","Te veel pogingen. Probeer het over enkele minuten opnieuw.","Too many attempts. Try again in a few minutes.","Zu viele Versuche. Bitte in einigen Minuten erneut versuchen.","Demasiados intentos. Inténtelo en unos minutos."),
+  cloud_off:L5("Hors ligne : vos changements partiront dès le retour du réseau.","Offline: uw wijzigingen worden verstuurd zodra het netwerk terug is.","Offline: your changes will be sent when the network is back.","Offline: Ihre Änderungen werden gesendet, sobald das Netz zurück ist.","Sin conexión: sus cambios se enviarán al volver la red."),
   cloud_err:L5("Connexion au serveur impossible. Vérifiez votre connexion et réessayez.","Geen verbinding met de server. Controleer uw verbinding en probeer opnieuw.","Can't reach the server. Check your connection and try again.","Keine Verbindung zum Server. Prüfen Sie Ihre Verbindung.","No se puede conectar con el servidor. Compruebe su conexión."),
   staff_driver:L5("Espace réservé aux chauffeurs Ritoova. Connectez-vous avec votre compte chauffeur.","Alleen voor Ritoova-chauffeurs. Log in met uw chauffeursaccount.","For Ritoova drivers only. Log in with your driver account.","Nur für Ritoova-Fahrer. Melden Sie sich mit Ihrem Fahrerkonto an.","Solo para chóferes de Ritoova. Inicie sesión con su cuenta de chófer."),
   staff_admin:L5("Espace réservé à l'administrateur.","Alleen voor de beheerder.","For the administrator only.","Nur für den Administrator.","Solo para el administrador."),
@@ -2368,7 +2390,7 @@ async function cloudPull(){
   if(me){ const {data:rs,error}=await sb.from("rides").select("*").order("created_at",{ascending:true}).limit(300);
     if(!error&&rs){ S.rides=rs.map(rideFromRow); rs.forEach(x=>SENT[x.id]=JSON.stringify(rideFromRow(x))); } }
   else S.rides=[];
-  if(S.current&&!rideById(S.current)) S.current=null;
+  if(S.current&&!rideById(S.current)) S.current=null; rideAlerts();
   try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
 }
 let sbChan=null;
@@ -2378,7 +2400,7 @@ function cloudListen(){
     .on("postgres_changes",{event:"*",schema:"public",table:"rides"},p=>{ const x=p.new&&p.new.id?p.new:null; if(!x) return;
       const r=rideFromRow(x), i=S.rides.findIndex(q=>q.id===r.id); SENT[r.id]=JSON.stringify(r);
       if(i>=0) S.rides[i]=r; else S.rides.push(r);
-      if(r.status==="searching"&&r.offerTo&&r.offerTo===myDriver()) startRing();
+      if(r.status==="searching"&&r.offerTo&&r.offerTo===myDriver()) startRing(); rideAlerts();
       try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} render(true); })
     .on("postgres_changes",{event:"*",schema:"public",table:"drivers"},p=>{ const x=p.new&&p.new.id?p.new:null; if(!x) return;
       const d=driverFromRow(x), i=S.drivers.findIndex(q=>q.id===d.id); if(i>=0) S.drivers[i]=d; else S.drivers.push(d); render(true); })
@@ -2406,6 +2428,20 @@ function driverGeo(on){
       if(Date.now()-geoLast>8000){ geoLast=Date.now(); save(); } },()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:20000}); }
   if(!on&&geoWatch!==null){ navigator.geolocation.clearWatch(geoWatch); geoWatch=null; }
 }
+// Bandeau hors ligne
+function netBanner(){ let b=document.getElementById("offline"); const off=!navigator.onLine;
+  if(off&&!b){ b=document.createElement("div"); b.id="offline"; b.className="offline"; b.setAttribute("role","status"); document.body.append(b); }
+  if(b){ b.textContent=t("cloud_off"); b.hidden=!off; } if(!off&&CLOUD&&sb&&me) cloudPull().then(()=>render(true)); }
+window.addEventListener("online",netBanner); window.addEventListener("offline",netBanner);
+// Écran du chauffeur toujours allumé quand il est en service (pour ne pas rater une course)
+let wakeLock=null;
+async function keepAwake(on){ try{ if(on&&!wakeLock&&"wakeLock" in navigator){ wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>{ wakeLock=null; }); }
+  if(!on&&wakeLock){ await wakeLock.release(); wakeLock=null; } }catch(e){} }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&view==="driver"){ const d=S.drivers.find(x=>x.id===S.me); if(d&&d.online) keepAwake(true); } });
+// Le client est prévenu (son + vibration) quand le chauffeur accepte puis arrive
+const lastSt={};
+function rideAlerts(){ if(!me) return; S.rides.forEach(r=>{ if(r.user!==me) return; const p=lastSt[r.id]; lastSt[r.id]=r.status;
+  if(p&&p!==r.status&&["accepted","arrived"].includes(r.status)){ try{ navigator.vibrate&&navigator.vibrate([120,60,120]); }catch(e){} try{ ringOnce(true); }catch(e){} toast(t("st_"+r.status)); } }); }
 const newRideId=()=>"R-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,5).toUpperCase();
 async function cloudStart(){
   const c=await sbInit(); if(!c){ return; }
@@ -3059,11 +3095,12 @@ $("logo").onclick=()=>{ ui.mode="course"; go("home"); };
 $("acct-btn").onclick=()=>go("account");
 $("lang").value=lang;
 $("lang").onchange=e=>{ lang=e.target.value; try{ localStorage.setItem("ritoova-lang",lang); }catch(x){} render(); if($("ai-msgs").children.length) aiReset(); };
-routeHash(); cloudStart();
+routeHash(); cloudStart(); if(!navigator.onLine) netBanner();
 // Sur téléphone, le bouton de l'assistant s'efface quand un formulaire de réservation est à l'écran
 (function(){ const fab=$("ai-fab"); if(!("IntersectionObserver" in window)) return; const seen=new Set();
   const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)); fab.classList.toggle("away",innerWidth<=700&&[...seen].some(x=>!x.closest("[hidden]"))); },{rootMargin:"0px 0px -15% 0px"});
-  document.querySelectorAll("#book-home,#book-airport,#book-tour,#acc-auth").forEach(x=>io.observe(x)); })();
+  const watch=()=>document.querySelectorAll("#book-home,#book-airport,#book-tour,#acc-auth,.authcard,.ckcard").forEach(x=>{ if(!x.__io){ x.__io=1; io.observe(x); } });
+  watch(); new MutationObserver(watch).observe(document.body,{childList:true,subtree:true}); })();
 initCar(); render(); requestAnimationFrame(loop); probeMaps();
 </script>
 
