@@ -1022,7 +1022,7 @@ function seed(){
   return S;
 }
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.drivers&&s.rides){ s.geo=s.geo||{}; s.rides=s.rides.filter(r=>!r.example); s.subs=(s.subs||[]).filter(x=>x.acct); return s; } }catch(e){} return seed(); }
-function save(){ if(typeof stash==="function"&&typeof ACC!=="undefined") stash(); try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function save(){ if(typeof stash==="function"&&typeof ACC!=="undefined") stash(); try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} try{ cloudPush(); }catch(e){} }
 S=load();
 window.addEventListener("storage",e=>{ if(e.key===KEY){ S=load(); render(); } });
 /* ================= Comptes clients ================= */
@@ -1037,7 +1037,7 @@ S.rides.forEach(r=>{ if(r.example&&!r.user) r.user=DEMO_MAIL; });
 function stash(){ if(me&&ACC[me]){ const a=ACC[me]; a.points=S.points||0; a.sub=S.sub||null; a.fav=S.fav||null; saveAcc(); } }
 function syncSubs(){ S.subs=S.subs.filter(s=>!s.acct); Object.values(ACC).forEach(a=>{ if(a.sub) S.subs.push({name:a.name,plan:a.sub,acct:a.email}); }); }
 function login(email){ stash(); me=email; const a=ACC[me]; S.points=a.points||0; S.sub=a.sub||null; S.fav=a.fav||null; syncSubs(); saveAcc(); save(); }
-function logout(){ fbSignOut(); stash(); me=null; S.points=0; S.sub=null; S.fav=null; S.current=null; syncSubs(); saveAcc(); save(); toast(t("acc_bye")); go("home"); }
+function logout(){ fbSignOut(); try{ if(CLOUD&&sb) sb.auth.signOut(); driverGeo(false); }catch(e){} stash(); me=null; S.points=0; S.sub=null; S.fav=null; S.current=null; syncSubs(); saveAcc(); save(); toast(t("acc_bye")); go("home"); }
 if(me){ const a=ACC[me]; S.points=a.points||0; S.sub=a.sub||null; S.fav=a.fav||null; } else { S.points=0; S.sub=null; S.fav=null; }
 syncSubs();
 const firstName=n=>(n||"").trim().split(/\s+/)[0]||"";
@@ -1478,7 +1478,7 @@ function offerNext(r){ r.offerIdx++; if(r.offerIdx>=r.queue.length){ r.status="n
 function book(){
   const req=currentReq(); if(!reqValid(req)) return;
   const sched=ui.mode==="tour"||ui.when==="later";
-  const r={id:"R-"+(S.nextId++),user:me,...req,pay:ui.pay,pax:ui.pax,q:quote(req),status:"searching",driver:null,created:Date.now(),queue:[],offerIdx:-1,paid:false,plan:S.sub,scheduled:sched,
+  const r={id:CLOUD?newRideId():"R-"+(S.nextId++),user:me,...req,pay:ui.pay,pax:ui.pax,q:quote(req),status:"searching",driver:null,created:Date.now(),queue:[],offerIdx:-1,paid:false,plan:S.sub,scheduled:sched,
     when:sched?((ui.mode==="tour"&&ui.date?ui.date+" ":"")+(ui.mode==="tour"?ui.tourTime:ui.time)):null};
   r.prefs={...ui.prefs}; r.forName=ui.prefs.forName; r.train=ui.mode==="course"&&isStation(req.from)?ui.train.trim().slice(0,20):""; r.pin=String(1000+Math.floor(Math.random()*9000)); 
   ui.prefs.forName="";
@@ -1495,7 +1495,7 @@ function setStatus(r,s){ const d=S.drivers.find(x=>x.id===r.driver); r.status=s;
   save(); render(); }
 function cancelRide(id){ const r=rideById(id); if(r&&["searching","nodriver","accepted"].includes(r.status)){ r.status="cancelled"; r.offerTo=null; } S.current=null; save(); render(); }
 function retry(id){ const r=rideById(id); r.queue=buildQueue(r); r.offerIdx=-1; r.status="searching"; offerNext(r); save(); render(); }
-setInterval(()=>{ let ch=false; S.rides.forEach(r=>{ if(r.status==="searching"&&r.offerTo&&Date.now()>r.offerExp){ offerNext(r); ch=true; } }); if(ch) save(); render(true); },1000);
+setInterval(()=>{ let ch=false; S.rides.forEach(r=>{ if(r.status==="searching"&&r.offerTo&&Date.now()>r.offerExp&&(!CLOUD||r.user===me||myRole()==="admin")){ offerNext(r); ch=true; } }); if(ch) save(); render(true); },1000);
 
 let audio; document.addEventListener("pointerdown",()=>{ try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} },{once:true});
 function beep(){ if(!audio) return; try{ [0,.22,.44].forEach(tm=>{ const o=audio.createOscillator(),g=audio.createGain(); o.frequency.value=tm?1046:784; g.gain.setValueAtTime(.14,audio.currentTime+tm); g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+tm+.18); o.connect(g).connect(audio.destination); o.start(audio.currentTime+tm); o.stop(audio.currentTime+tm+.2); }); }catch(e){} }
@@ -1743,12 +1743,25 @@ function renderPlans(){
 }
 
 /* ---------- Chauffeur (espace interne, en français) ---------- */
+function staffGate(kind){
+  const box=kind==="admin"?$("admin-root"):$("driver-panel");
+  if(kind==="driver"){ $("driver-pick").innerHTML=""; $("driver-sound").innerHTML=""; $("driver-nav").innerHTML=""; $("driver-side").innerHTML=""; }
+  box.innerHTML=`<div class="stack" style="gap:12px"><h3>${t(kind==="admin"?"staff_admin":"staff_driver")}</h3>${me?`<p class="small muted">${esc(me)}</p><button class="btn ghost small" id="sg-out" style="align-self:flex-start">${t("acc_logout")}</button>`:`<button class="btn" id="sg-in" style="align-self:flex-start">${t("acc_login")}</button>`}</div>`;
+  const i=$("sg-in"); if(i) i.onclick=()=>openAuth(()=>render(),"acc_login");
+  const o=$("sg-out"); if(o) o.onclick=()=>{ logout(); go(kind==="admin"?"admin":"driver"); };
+}
 function renderDriver(){
+  if(CLOUD&&!["driver","admin"].includes(myRole())) return staffGate("driver");
+  if(CLOUD&&myRole()==="driver") S.me=myDriver();
   const pendingFor=id=>S.rides.find(r=>r.status==="searching"&&r.offerTo===id);
-  $("driver-pick").innerHTML=S.drivers.map(d=>`<button data-d="${d.id}" aria-pressed="${S.me===d.id}">${esc(d.name)} · ${CATS[d.cat].name}${pendingFor(d.id)?'<i class="ping"></i>':""}</button>`).join("")+`<span class="small muted">Démo : choisissez le chauffeur connecté.</span>`;
+  $("driver-pick").innerHTML=S.drivers.map(d=>`<button data-d="${d.id}" aria-pressed="${S.me===d.id}">${esc(d.name)} · ${CATS[d.cat].name}${pendingFor(d.id)?'<i class="ping"></i>':""}</button>`).join("")+(CLOUD?`<span class="small muted">Admin : choisissez le chauffeur à suivre.</span>`:`<span class="small muted">Démo : choisissez le chauffeur connecté.</span>`);
+  if(CLOUD&&myRole()!=="admin") $("driver-pick").innerHTML="";
   $("driver-pick").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.me=b.dataset.d;save();render();});
   renderDriverSound();
-  const d=S.drivers.find(x=>x.id===S.me), offer=pendingFor(d.id), active=S.rides.find(r=>r.driver===d.id&&ACTIVE.includes(r.status));
+  const d=S.drivers.find(x=>x.id===S.me); if(!d){ $("driver-panel").innerHTML=`<p class="muted">Aucune voiture n'est liée à ce compte. Demandez à l'administrateur.</p>`; return; }
+  let offer=pendingFor(d.id); const active=S.rides.find(r=>r.driver===d.id&&ACTIVE.includes(r.status));
+  if(offer&&active&&CLOUD){ respond(offer.id,false); offer=null; }  // déjà en course : la demande passe au suivant
+  if(CLOUD&&myRole()==="driver") driverGeo(d.online);
   let main="";
   if(offer){ const left=Math.max(0,(offer.offerExp-Date.now())/1000);
     main=`<div class="alert" role="alert"><div class="row between"><span class="chip wait">${typeFR(offer.type)} · ${CATS[offer.cat].name}${offer.scheduled?" · "+esc(offer.when||""):""}</span><span class="small muted">${Math.ceil(left)} s pour répondre</span></div>
@@ -1836,6 +1849,7 @@ function drawNav(now){
 
 /* ---------- Admin ---------- */
 function renderAdmin(){
+  if(CLOUD&&myRole()!=="admin") return staffGate("admin");
   const done=S.rides.filter(r=>r.status==="done"), ca=done.reduce((s,r)=>s+r.q.total,0);
   const subRev=S.subs.reduce((s,x)=>s+PLANS.find(p=>p.id===x.plan).price,0), open=S.rides.filter(r=>["searching",...ACTIVE].includes(r.status)).length;
   const deposits=done.filter(r=>r.pay==="cash").reduce((s,r)=>s+r.q.deposit,0);
@@ -1862,7 +1876,7 @@ function renderAdmin(){
     <div class="stack"><h3>Courses</h3><div class="tablewrap"><table style="min-width:980px"><thead><tr><th>N°</th><th>Type</th><th>Trajet</th><th>Chauffeur</th><th>État</th><th>Paiement</th><th class="num">Prix</th><th class="num">Chauffeur 75 %</th><th class="num">Part A 7 %</th><th class="num">Part B 18 %</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   $("a-gm").onsubmit=async(e)=>{ e.preventDefault(); const v=$("a-gmkey").value.trim(); if(!v) return; try{ localStorage.setItem("ritoova-gmkey",v); }catch(er){} toast("Connexion à Google Maps…"); await reloadMaps(); toast(RM.g?"Google Maps activé":"Clé refusée : carte gratuite gardée"); };
   if($("a-gmdel")) $("a-gmdel").onclick=async()=>{ try{ localStorage.removeItem("ritoova-gmkey"); }catch(er){} await reloadMaps(); toast("Clé retirée : carte gratuite OpenFreeMap"); };
-  $("a-reset").onclick=()=>{ S=seed(); if(me&&ACC[me]){ S.points=ACC[me].points||0; S.sub=ACC[me].sub||null; S.fav=ACC[me].fav||null; } syncSubs(); save(); render(); toast("Démo réinitialisée"); };
+  if(CLOUD){ $("a-reset").remove(); } else $("a-reset").onclick=()=>{ S=seed(); if(me&&ACC[me]){ S.points=ACC[me].points||0; S.sub=ACC[me].sub||null; S.fav=ACC[me].fav||null; } syncSubs(); save(); render(); toast("Démo réinitialisée"); };
 }
 
 /* ================= Carte client ================= */
@@ -2291,6 +2305,116 @@ const EMAILJS={publicKey:"",serviceId:"",templateId:""}; // → vrai e-mail de c
 const SITE_URL=location.origin+location.pathname;
 
 const L5=(fr,nl,en,de,es)=>[fr,nl,en,de,es];
+
+/* ================= Serveur : Supabase (comptes, courses en temps réel, chauffeurs) =================
+   Avec ces deux valeurs, les comptes, les courses et les chauffeurs sont partagés entre tous les appareils.
+   Sans elles, le site garde l'ancien mode « dans ce navigateur ». La clé publishable peut être publique :
+   ce sont les règles de sécurité de la base (RLS, voir supabase/schema.sql) qui protègent les données. */
+const SUPABASE_URL="https://rplbywrrophucvqovaao.supabase.co";
+const SUPABASE_KEY="sb_publishable_6CaE1UbqdE3hsjLhAQJW8A_hJAmeQSZ";
+const SB_LIB="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+const CLOUD=!!(SUPABASE_URL&&SUPABASE_KEY);
+let sb=null, sbReady=null; const SENT={}; let pushTm=null, geoWatch=null, geoLast=0;
+Object.assign(T,{
+  au_confirm_t:L5("Confirmez votre adresse e-mail","Bevestig uw e-mailadres","Confirm your email address","Bestätigen Sie Ihre E-Mail-Adresse","Confirme su correo"),
+  au_confirm_d:L5("Nous avons envoyé un lien à {m}. Cliquez dessus pour activer votre compte, puis connectez-vous.","We hebben een link gestuurd naar {m}. Klik erop om uw account te activeren en log daarna in.","We sent a link to {m}. Click it to activate your account, then log in.","Wir haben einen Link an {m} gesendet. Klicken Sie darauf, um Ihr Konto zu aktivieren, und melden Sie sich dann an.","Hemos enviado un enlace a {m}. Haga clic para activar su cuenta y luego inicie sesión."),
+  au_unconfirmed:L5("Votre adresse e-mail n'est pas encore confirmée. Cliquez sur le lien reçu par e-mail.","Uw e-mailadres is nog niet bevestigd. Klik op de link in de e-mail.","Your email isn't confirmed yet. Click the link in the email.","Ihre E-Mail ist noch nicht bestätigt. Klicken Sie auf den Link in der E-Mail.","Su correo aún no está confirmado. Haga clic en el enlace del correo."),
+  au_rate:L5("Trop de tentatives. Réessayez dans quelques minutes.","Te veel pogingen. Probeer het over enkele minuten opnieuw.","Too many attempts. Try again in a few minutes.","Zu viele Versuche. Bitte in einigen Minuten erneut versuchen.","Demasiados intentos. Inténtelo en unos minutos."),
+  cloud_err:L5("Connexion au serveur impossible. Vérifiez votre connexion et réessayez.","Geen verbinding met de server. Controleer uw verbinding en probeer opnieuw.","Can't reach the server. Check your connection and try again.","Keine Verbindung zum Server. Prüfen Sie Ihre Verbindung.","No se puede conectar con el servidor. Compruebe su conexión."),
+  staff_driver:L5("Espace réservé aux chauffeurs Ritoova. Connectez-vous avec votre compte chauffeur.","Alleen voor Ritoova-chauffeurs. Log in met uw chauffeursaccount.","For Ritoova drivers only. Log in with your driver account.","Nur für Ritoova-Fahrer. Melden Sie sich mit Ihrem Fahrerkonto an.","Solo para chóferes de Ritoova. Inicie sesión con su cuenta de chófer."),
+  staff_admin:L5("Espace réservé à l'administrateur.","Alleen voor de beheerder.","For the administrator only.","Nur für den Administrator.","Solo para el administrador."),
+});
+if(CLOUD){ T.acc_note=L5("","","","",""); }
+function sbErr(e){ const m=((e&&(e.message||e.error_description))||"").toLowerCase();
+  if(/invalid login|invalid credentials/.test(m)) return t("acc_err_pw");
+  if(/not confirmed/.test(m)) return t("au_unconfirmed");
+  if(/already registered|already exists/.test(m)) return t("acc_err_exists");
+  if(/rate limit|too many/.test(m)) return t("au_rate");
+  if(/password/.test(m)&&/(short|weak|least)/.test(m)) return t("au_pw_short");
+  if(/fetch|network|failed to/.test(m)) return t("cloud_err");
+  return (e&&e.message)||t("cloud_err"); }
+function sbInit(){
+  if(!CLOUD) return Promise.resolve(null); if(sbReady) return sbReady;
+  sbReady=loadScript(SB_LIB).then(()=>{
+    sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit",storageKey:"ritoova-auth"}});
+    sb.auth.onAuthStateChange((ev,session)=>{
+      if(ev==="PASSWORD_RECOVERY"&&session) setTimeout(()=>openAuth(null,"au_forgot_t","reset",{sb:true,email:session.user.email}),50);
+      if(ev==="SIGNED_OUT"&&me){ me=null; saveAcc(); render(); }
+    });
+    return sb;
+  }).catch(e=>{ console.warn("Supabase indisponible",e); return null; });
+  return sbReady;
+}
+const myRole=()=>(me&&ACC[me]&&ACC[me].role)||"client";
+const myDriver=()=>(me&&ACC[me]&&ACC[me].driver_id)||null;
+async function cloudLogin(user){
+  const {data:p}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();
+  const email=(user.email||"").toLowerCase(), m=user.user_metadata||{};
+  upsertAcc(email,{uid:user.id,provider:"password",first:(p&&p.first)||m.first||"",last:(p&&p.last)||m.last||"",address:(p&&p.address)||m.address||"",phone:(p&&p.phone)||m.phone||"",
+    role:(p&&p.role)||"client",driver_id:(p&&p.driver_id)||null,terms:p&&p.terms_at?Date.parse(p.terms_at):Date.now(),created:Date.parse(user.created_at)||Date.now()});
+  login(email); if(myDriver()) S.me=myDriver();
+  await cloudPull(); cloudListen(); render();
+}
+async function cloudSaveProfile(prof){
+  if(!sb||!me||!ACC[me]||!ACC[me].uid) return;
+  const {error}=await sb.from("profiles").update({first:prof.first,last:prof.last,address:prof.address,phone:prof.phone||""}).eq("id",ACC[me].uid);
+  if(error) toast(sbErr(error)); }
+const rideFromRow=x=>({...x.data,id:x.id,status:x.status,driver:x.driver_id,offerTo:x.offer_to});
+const driverFromRow=x=>({id:x.id,name:x.name,cat:x.cat,plate:x.plate,online:x.online,lat:x.lat,lng:x.lng,heading:x.heading||0});
+async function cloudPull(){
+  if(!sb) return;
+  const {data:ds}=await sb.from("drivers").select("*").order("id");
+  if(ds&&ds.length){ S.drivers=ds.map(driverFromRow); if(!S.drivers.some(d=>d.id===S.me)) S.me=myDriver()||S.drivers[0].id; }
+  if(me){ const {data:rs,error}=await sb.from("rides").select("*").order("created_at",{ascending:true}).limit(300);
+    if(!error&&rs){ S.rides=rs.map(rideFromRow); rs.forEach(x=>SENT[x.id]=JSON.stringify(rideFromRow(x))); } }
+  else S.rides=[];
+  if(S.current&&!rideById(S.current)) S.current=null;
+  try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
+}
+let sbChan=null;
+function cloudListen(){
+  if(!sb||sbChan) return;
+  sbChan=sb.channel("ritoova-live")
+    .on("postgres_changes",{event:"*",schema:"public",table:"rides"},p=>{ const x=p.new&&p.new.id?p.new:null; if(!x) return;
+      const r=rideFromRow(x), i=S.rides.findIndex(q=>q.id===r.id); SENT[r.id]=JSON.stringify(r);
+      if(i>=0) S.rides[i]=r; else S.rides.push(r);
+      if(r.status==="searching"&&r.offerTo&&r.offerTo===myDriver()) startRing();
+      try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} render(true); })
+    .on("postgres_changes",{event:"*",schema:"public",table:"drivers"},p=>{ const x=p.new&&p.new.id?p.new:null; if(!x) return;
+      const d=driverFromRow(x), i=S.drivers.findIndex(q=>q.id===d.id); if(i>=0) S.drivers[i]=d; else S.drivers.push(d); render(true); })
+    .subscribe();
+}
+// Envoi des changements : seulement les courses que ce compte a le droit de modifier
+function cloudPush(){
+  if(!CLOUD||!sb||!me) return; clearTimeout(pushTm);
+  pushTm=setTimeout(async()=>{
+    const md=myDriver(), adm=myRole()==="admin";
+    for(const r of S.rides){ if(r.example) continue;
+      if(!(r.user===me||adm||(md&&(r.driver===md||r.offerTo===md)))) continue;
+      const js=JSON.stringify(r); if(SENT[r.id]===js) continue; SENT[r.id]=js;
+      const {error}=await sb.rpc("save_ride",{p_id:r.id,p_data:r});
+      if(error){ console.warn("save_ride",r.id,error.message); delete SENT[r.id]; if(/refus|Accès|invalide/i.test(error.message)) cloudPull().then(()=>render(true)); } }
+    if(md){ const d=S.drivers.find(x=>x.id===md); if(d){ const js=JSON.stringify([d.online,d.lat,d.lng]); if(SENT["d:"+md]!==js){ SENT["d:"+md]=js;
+      await sb.from("drivers").update({online:d.online,lat:d.lat,lng:d.lng,heading:d.heading||0,updated_at:new Date().toISOString()}).eq("id",md); } } }
+  },250);
+}
+// Position GPS réelle du chauffeur connecté et en service
+function driverGeo(on){
+  if(!CLOUD||!("geolocation" in navigator)) return;
+  if(on&&geoWatch===null){ geoWatch=navigator.geolocation.watchPosition(p=>{ const d=S.drivers.find(x=>x.id===myDriver()); if(!d) return;
+      d.lat=p.coords.latitude; d.lng=p.coords.longitude; if(p.coords.heading!=null&&!isNaN(p.coords.heading)) d.heading=p.coords.heading;
+      if(Date.now()-geoLast>8000){ geoLast=Date.now(); save(); } },()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:20000}); }
+  if(!on&&geoWatch!==null){ navigator.geolocation.clearWatch(geoWatch); geoWatch=null; }
+}
+const newRideId=()=>"R-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,5).toUpperCase();
+async function cloudStart(){
+  const c=await sbInit(); if(!c){ return; }
+  const {data}=await c.auth.getSession();
+  if(data&&data.session) await cloudLogin(data.session.user);
+  else { if(me){ me=null; saveAcc(); } S.rides=[]; S.current=null; await cloudPull(); render(); }
+  cloudListen();
+}
+
 Object.assign(T,{
   acc_first:L5("Prénom","Voornaam","First name","Vorname","Nombre"),
   acc_last:L5("Nom","Achternaam","Last name","Nachname","Apellidos"),
@@ -2528,7 +2652,7 @@ function authForm(mode,onDone,inModal,extra={}){
   const pw=(id,lab,ac,meter)=>`<div><label for="${id}">${lab}</label><div class="pwrap"><input id="${id}" data-keep="1" type="password" autocomplete="${ac}" maxlength="80"><button type="button" class="pw-eye" data-eye="${id}" aria-label="${esc(t("au_show"))}" aria-pressed="false">${ICON_EYE}</button></div>${meter?`<div class="pwm" data-m="${id}"><i></i><i></i><i></i></div><span class="small muted" data-ml="${id}">${t("au_pw_short")}</span>`:""}</div>`;
   const inp=(id,lab,type,ac,ph,opt)=>`<div><label for="${id}">${lab}${opt?` <span class="opt">(${t("acc_opt")})</span>`:""}</label><input id="${id}" data-keep="1" type="${type}" autocomplete="${ac}" maxlength="${type==="email"?80:90}"${ph?` placeholder="${esc(ph)}"`:""}></div>`;
   const legalLinks=()=>t("au_terms",{a:`<a href="?page=legal&doc=cgv" target="_blank" rel="noopener">${t("au_terms_a")}</a>`,b:`<a href="?page=legal&doc=privacy" target="_blank" rel="noopener">${t("au_terms_b")}</a>`});
-  const socials=`<div class="soc">${Object.keys(SOC).map(p=>`<button type="button" class="socb ${p}" data-soc="${p}">${SOC[p].i}<span>${t("au_with",{p:SOC[p].n})}</span></button>`).join("")}</div><div class="or">${t("acc_or")}</div>`;
+  const socials=CLOUD?"":`<div class="soc">${Object.keys(SOC).map(p=>`<button type="button" class="socb ${p}" data-soc="${p}">${SOC[p].i}<span>${t("au_with",{p:SOC[p].n})}</span></button>`).join("")}</div><div class="or">${t("acc_or")}</div>`;
   const nameRow=`<div class="row" style="gap:10px;align-items:end"><div style="flex:1;min-width:120px">${inp("au-first",t("acc_first"),"text","given-name").replace(/^<div>|<\/div>$/g,"")}</div><div style="flex:1;min-width:120px">${inp("au-last",t("acc_last"),"text","family-name").replace(/^<div>|<\/div>$/g,"")}</div></div>`;
   const terms=`<label class="check small terms"><input type="checkbox" id="au-terms"><span>${legalLinks()}</span></label>`;
   const head=(h,d)=>`<div class="stack" style="gap:6px"><h2>${h}</h2>${d?`<p class="muted small">${d}</p>`:""}</div>${st.err?`<p class="err" role="alert">${esc(st.err)}</p>`:""}`;
@@ -2548,6 +2672,7 @@ function authForm(mode,onDone,inModal,extra={}){
       if(left){ clearTimeout(st.tm); st.tm=setTimeout(()=>{ if(box.isConnected&&st.mode==="sent") draw(); },1000); } }
     if(m==="reset") h=st.bad?`${head(t("au_reset_t"))}<p class="err" role="alert">${t("au_reset_bad")}</p><button type="button" class="btn full" data-go="forgot">${t("au_forgot_t")}</button>`
       :`${head(t("au_reset_t"),esc(t("au_reset_for",{m:st.email||""})))}<form novalidate>${pw("au-pw",t("au_pw_new"),"new-password",true)}${pw("au-pw2",t("au_pw_conf"),"new-password")}<button class="btn full big" type="submit">${t("au_save_pw")}</button></form>`;
+    if(m==="confirm") h=`<div class="sent-ic">${ICON_MAIL}</div>${head(t("au_confirm_t"),esc(t("au_confirm_d",{m:st.vals["au-mail"]||""})))}<button type="button" class="btn full" data-go="login">${t("acc_login")}</button>`;
     if(m==="social") h=`${head(t("au_social_t",{p:SOC[st.prov].n}),t("au_social_d",{p:SOC[st.prov].n}))}<form novalidate>${inp("au-mail",t("acc_email"),"email","email")}<button class="btn full big" type="submit">${t("au_continue")}</button></form><button type="button" class="lnk" data-go="login">${t("au_back_login")}</button>`;
     if(m==="complete") h=`${head(t("au_complete_t"),t("au_complete_d"))}<form novalidate>${nameRow}${inp("au-addr",t("acc_addr"),"text","street-address",t("acc_addr_ph"))}${inp("au-tel",t("acc_phone"),"tel","tel","+32 4.. .. .. ..",true)}${terms}<button class="btn full big" type="submit">${t("au_continue")}</button></form>`;
     box.innerHTML=h;
@@ -2581,7 +2706,10 @@ function authForm(mode,onDone,inModal,extra={}){
     }catch(e){ if(!/popup-closed|cancelled-popup/.test(e.code||"")) fail(fbErr(e)); } }
   async function forgot(mail){
     mail=(mail||"").toLowerCase(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return fail(t("acc_err_email"));
-    let m=null; const fa=await firebaseAuth().catch(()=>null);
+    let m=null;
+    if(CLOUD){ const c=await sbInit(); if(!c) return fail(t("cloud_err")); const {error}=await c.auth.resetPasswordForEmail(mail,{redirectTo:SITE_URL}); if(error&&!/not found/i.test(error.message)) return fail(sbErr(error));
+      goMode("sent",{mail:null,cool:Date.now()+60e3}); st.vals["au-mail"]=mail; return draw(); }
+    const fa=await firebaseAuth().catch(()=>null);
     if(fa){ try{ fa.languageCode=lang; await fa.sendPasswordResetEmail(mail,{url:SITE_URL}); }catch(e){ if(!/user-not-found/.test(e.code||"")) return fail(fbErr(e)); } }
     else { const a=ACC[mail];
       if(a){ const tok=randToken(), all=getJSON(RESET_KEY,{}); Object.keys(all).forEach(k=>{ if(all[k].email===mail||all[k].exp<Date.now()) delete all[k]; }); all[tok]={email:mail,exp:Date.now()+30*60e3}; setJSON(RESET_KEY,all);
@@ -2593,6 +2721,8 @@ function authForm(mode,onDone,inModal,extra={}){
     if(m==="login"){
       if(Date.now()<lockUntil) return fail(t("au_locked",{s:Math.ceil((lockUntil-Date.now())/1000)}));
       if(!mail||!p1) return fail(t("acc_err_pw"));
+      if(CLOUD){ const c=await sbInit(); if(!c) return fail(t("cloud_err")); const {data,error}=await c.auth.signInWithPassword({email:mail,password:p1});
+        if(error) return fail(sbErr(error)); await cloudLogin(data.user); return done(); }
       const fa=await firebaseAuth().catch(()=>null);
       if(fa){ try{ await fa.signInWithEmailAndPassword(mail,p1); upsertAcc(mail,{provider:"password"}); login(mail); return done(); }catch(e){ return fail(fbErr(e)); } }
       const a=ACC[mail];
@@ -2606,7 +2736,13 @@ function authForm(mode,onDone,inModal,extra={}){
       if(m==="signup"&&!pwValid(p1)) return fail(t("au_pw_short"));
       if(!box.querySelector("#au-terms").checked) return fail(t("au_terms_err"));
       const prof={first,last,address,phone,terms:Date.now()};
-      if(m==="complete"){ upsertAcc(me,prof); syncSubs(); save(); return onDone(); }
+      if(m==="complete"){ upsertAcc(me,prof); if(CLOUD) await cloudSaveProfile(prof); syncSubs(); save(); return onDone(); }
+      if(CLOUD){ const c=await sbInit(); if(!c) return fail(t("cloud_err"));
+        const {data,error}=await c.auth.signUp({email:mail,password:p1,options:{emailRedirectTo:SITE_URL,data:{first,last,address,phone,terms:true}}});
+        if(error) return fail(sbErr(error));
+        if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length) return fail(t("acc_err_exists"));
+        if(!data.session) return goMode("confirm");
+        await cloudLogin(data.user); return onDone(); }
       const fa=await firebaseAuth().catch(()=>null);
       if(fa){ try{ const c=await fa.createUserWithEmailAndPassword(mail,p1); await c.user.updateProfile({displayName:first+" "+last}); c.user.sendEmailVerification({url:SITE_URL}).catch(()=>{}); }catch(e){ return fail(fbErr(e)); }
         upsertAcc(mail,{...prof,provider:"password"}); }
@@ -2616,6 +2752,8 @@ function authForm(mode,onDone,inModal,extra={}){
       const ex=ACC[mail]; upsertAcc(mail,{provider:(ex&&ex.provider)||st.prov}); login(mail); return done(); }
     if(m==="reset"){ const p2=(box.querySelector("#au-pw2")||{}).value||"";
       if(!pwValid(p1)) return fail(t("au_pw_short")); if(p1!==p2) return fail(t("au_pw_diff"));
+      if(CLOUD&&st.sb){ const c=await sbInit(); const {data,error}=await c.auth.updateUser({password:p1}); if(error) return fail(sbErr(error));
+        await cloudLogin(data.user); try{ history.replaceState(null,"",location.pathname); }catch(e){} toast(t("au_reset_ok")); return done(); }
       const fa=await firebaseAuth().catch(()=>null);
       if(fa&&st.oob){ try{ await fa.confirmPasswordReset(st.oob,p1); await fa.signInWithEmailAndPassword(st.email,p1); upsertAcc(st.email,{provider:"password"}); }catch(e){ return fail(fbErr(e)); } }
       else { const all=getJSON(RESET_KEY,{}), r=all[st.tok]; if(!r||r.exp<Date.now()||!ACC[r.email]) return goMode("reset",{bad:true});
@@ -2647,7 +2785,7 @@ function profileCard(a){
 }
 function wireProfile(root,a){
   $("ap-save").onclick=()=>{ const f=$("ap-first").value.trim(), l=$("ap-last").value.trim(), ad=$("ap-addr").value.trim(); if(!f||!l||!ad) return toast(t("acc_err_fields"));
-    upsertAcc(a.email,{first:f,last:l,address:ad,phone:$("ap-tel").value.trim()}); stash(); syncSubs(); save(); render(); toast(t("acc_saved")); };
+    upsertAcc(a.email,{first:f,last:l,address:ad,phone:$("ap-tel").value.trim()}); if(CLOUD) cloudSaveProfile({first:f,last:l,address:ad,phone:$("ap-tel").value.trim()}); stash(); syncSubs(); save(); render(); toast(t("acc_saved")); };
   const pw=$("ap-pw"); if(pw) pw.onclick=()=>{ openAuth(null,"acc_change_pw","forgot"); const i=$("au-mail"); if(i) i.value=a.email; };
   root.querySelectorAll("[data-delcard]").forEach(b=>b.onclick=()=>{ a.cards=a.cards.filter(c=>c.id!==b.dataset.delcard); saveAcc(); render(); toast(t("acc_card_del")); });
   root.querySelectorAll("[data-mail]").forEach(b=>b.onclick=()=>{ const m=getJSON(OUTBOX_KEY,[]).find(x=>x.id===b.dataset.mail); if(m) showMail(m); });
@@ -2921,7 +3059,7 @@ $("logo").onclick=()=>{ ui.mode="course"; go("home"); };
 $("acct-btn").onclick=()=>go("account");
 $("lang").value=lang;
 $("lang").onchange=e=>{ lang=e.target.value; try{ localStorage.setItem("ritoova-lang",lang); }catch(x){} render(); if($("ai-msgs").children.length) aiReset(); };
-routeHash();
+routeHash(); cloudStart();
 // Sur téléphone, le bouton de l'assistant s'efface quand un formulaire de réservation est à l'écran
 (function(){ const fab=$("ai-fab"); if(!("IntersectionObserver" in window)) return; const seen=new Set();
   const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)); fab.classList.toggle("away",innerWidth<=700&&[...seen].some(x=>!x.closest("[hidden]"))); },{rootMargin:"0px 0px -15% 0px"});
