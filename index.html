@@ -1,7 +1,9 @@
-<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests"></head><body>
 <title>Ritoova · Chauffeur privé à Bruxelles, prix fixe</title>
 <meta name="description" content="Réservez votre chauffeur privé à Bruxelles et en Belgique : prix fixe affiché avant de partir, transferts Zaventem et Charleroi, tour de Bruxelles, suivi de la voiture en direct.">
 <meta name="theme-color" content="#07090F">
+<script>/* Anti-clickjacking : le site refuse d'être affiché dans le cadre d'un autre site */
+if(window.top!==window.self){ try{ if(!/(^|\.)ritoova/.test(window.top.location.hostname)) throw 0; }catch(e){ try{ window.top.location.replace(window.location.href); }catch(_){ document.documentElement.style.visibility="hidden"; } } }</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090F'/%3E%3Ccircle cx='22' cy='34' r='10' fill='none' stroke='%23F2A900' stroke-width='7'/%3E%3Ccircle cx='42' cy='34' r='10' fill='none' stroke='%23F2A900' stroke-width='7'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ritoova">
 <meta property="og:title" content="Ritoova · Chauffeur privé à Bruxelles, prix fixe">
@@ -120,6 +122,20 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-
 .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.info{background:var(--info-soft);color:var(--info)} .chip.mute{background:var(--panel2);color:var(--muted)}
 .paypal{border:1px dashed var(--line2);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .note{font-size:13px;color:var(--muted);border-left:2px solid var(--amber);padding-left:10px}
+.note.warn{color:var(--fg);border-left-color:var(--bad);background:var(--bad-soft);padding:8px 10px;border-radius:0 10px 10px 0}
+.rules{margin:-4px 0 0}
+.geo{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:10px 0 0}
+.geo i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.geo.on{color:var(--ok)} .geo.on i{background:var(--ok);box-shadow:0 0 0 0 rgba(76,197,135,.6);animation:geoPulse 2s infinite}
+@keyframes geoPulse{to{box-shadow:0 0 0 10px rgba(76,197,135,0)}}
+@media (prefers-reduced-motion:reduce){.geo.on i{animation:none}}
+.prgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.prgrid .unit{font-size:12px;color:var(--muted);font-weight:500}
+.stepper{display:flex;gap:6px;margin-top:6px} .stepper .btn{flex:1;padding:6px 0;min-height:36px}
+.prex{display:grid;gap:6px;font-size:13px} .prex div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.prex b{font-variant-numeric:tabular-nums}
+.tipnow{font-size:13px;color:var(--fg);background:var(--panel2);border-radius:12px;padding:10px 12px;margin:0}
+.tips{font-size:12.5px;color:var(--muted)} .tips summary{cursor:pointer;font-size:13px} .tips ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
 
 section.view{padding-block:0 72px}
 .band{padding-block:64px 0}
@@ -707,7 +723,7 @@ nav_driver:["Chauffeur","Chauffeur","Driver","Fahrer","Conductor"],
 hero_eyebrow:["Chauffeurs privés · Belgique et Europe","Privéchauffeurs · België en Europa","Private chauffeurs · Belgium and Europe","Privatchauffeure · Belgien und Europa","Chóferes privados · Bélgica y Europa"],
 hero_t1:["Votre chauffeur privé,","Uw privéchauffeur,","Your private driver,","Ihr Privatchauffeur,","Su chófer privado,"],
 hero_t2:["en quelques clics.","in een paar klikken.","in a few taps.","mit wenigen Klicks.","en unos clics."],
-hero_lede:["Prix fixé avant de partir, chauffeur en costume, boissons offertes. Partout en Belgique et vers toute l'Europe, de jour comme de nuit.","Vaste prijs vooraf, chauffeur in pak, gratis drankjes. Overal in België en naar heel Europa, dag en nacht.","Fixed price before you leave, suited chauffeur, complimentary drinks. Anywhere in Belgium and across Europe, day and night.","Festpreis vor der Fahrt, Chauffeur im Anzug, Getränke inklusive. Überall in Belgien und in ganz Europa, Tag und Nacht.","Precio fijo antes de salir, chófer de traje, bebidas incluidas. En toda Bélgica y hacia toda Europa, de día y de noche."],
+hero_lede:["Prix fixé avant de partir, chauffeur en costume, boissons offertes. Départ de Bruxelles et alentours, vers toute la Belgique et l'Europe, de jour comme de nuit.","Vaste prijs vooraf, chauffeur in pak, drankjes gratis. Vertrek in en rond Brussel, naar heel België en Europa, dag en nacht.","Price fixed before you leave, suited driver, drinks on us. Pickup in and around Brussels, to anywhere in Belgium and Europe, day and night.","Fester Preis vor der Fahrt, Chauffeur im Anzug, Getränke inklusive. Abholung in und um Brüssel, nach ganz Belgien und Europa, Tag und Nacht.","Precio fijo antes de salir, chófer de traje, bebidas incluidas. Recogida en Bruselas y alrededores, a toda Bélgica y Europa, de día y de noche."],
 tab_course:["Course","Rit","Ride","Fahrt","Trayecto"], tab_airport:["Aéroport","Luchthaven","Airport","Flughafen","Aeropuerto"], tab_tour:["Tour 2 h","Tour 2 u","2 h tour","Tour 2 Std.","Tour 2 h"],
 from:["Départ","Vertrek","Pickup","Abholung","Salida"], to:["Arrivée","Bestemming","Destination","Ziel","Destino"],
 from_ph:["Adresse, gare, hôtel, ville d'Europe…","Adres, station, hotel, Europese stad…","Address, station, hotel, European city…","Adresse, Bahnhof, Hotel, Stadt in Europa…","Dirección, estación, hotel, ciudad europea…"],
@@ -757,7 +773,7 @@ map_note:["De 10 minutes avant la prise en charge jusqu'à ce que vous confirmie
 hud_free:["Disponibles","Beschikbaar","Available","Verfügbar","Disponibles"], hud_drv:["{n} chauffeurs","{n} chauffeurs","{n} drivers","{n} Fahrer","{n} chóferes"],
 hud_arr:["{d} arrive","{d} komt eraan","{d} arriving","{d} kommt","{d} llega"], hud_here:["est arrivé","is er","is here","ist da","ha llegado"], hud_trip:["Arrivée dans","Aankomst over","Arrival in","Ankunft in","Llegada en"],
 how_eyebrow:["Comment ça marche","Zo werkt het","How it works","So funktioniert's","Cómo funciona"], how_title:["Réserver prend 30 secondes","Reserveren duurt 30 seconden","Booking takes 30 seconds","Buchen dauert 30 Sekunden","Reservar lleva 30 segundos"],
-how1:["Entrez votre trajet","Geef uw rit in","Enter your trip","Strecke eingeben","Indique su trayecto"], how1d:["N'importe quelle adresse en Belgique ou en Europe. Le prix s'affiche tout de suite.","Elk adres in België of Europa. De prijs verschijnt meteen.","Any address in Belgium or Europe. The price shows instantly.","Jede Adresse in Belgien oder Europa. Der Preis erscheint sofort.","Cualquier dirección en Bélgica o Europa. El precio aparece al instante."],
+how1:["Entrez votre trajet","Geef uw rit in","Enter your trip","Strecke eingeben","Indique su trayecto"], how1d:["Départ dans un rayon de {RAD} km autour de Bruxelles, arrivée partout en Belgique ou en Europe. Le prix s'affiche tout de suite.","Vertrek binnen {RAD} km rond Brussel, aankomst overal in België of Europa. De prijs verschijnt meteen.","Pickup within {RAD} km of Brussels, drop-off anywhere in Belgium or Europe. The price shows right away.","Abholung im Umkreis von {RAD} km um Brüssel, Ziel überall in Belgien oder Europa. Der Preis erscheint sofort.","Recogida a menos de {RAD} km de Bruselas, destino en toda Bélgica o Europa. El precio aparece al instante."],
 how2:["Choisissez votre voiture","Kies uw wagen","Choose your car","Wagen wählen","Elija su coche"], how2d:["Business, Prestige ou Van VIP, propres, récentes et climatisées.","Business, Prestige of VIP-van, proper, recent en met airco.","Business, Prestige or VIP Van, clean, recent and air-conditioned.","Business, Prestige oder VIP-Van, sauber, neu und klimatisiert.","Business, Prestige o Van VIP, limpios, recientes y climatizados."],
 how3:["Suivez-le en direct","Volg hem live","Track it live","Live verfolgen","Sígalo en directo"], how3d:["Vous voyez la voiture arriver, puis vous confirmez être monté d'un geste.","U ziet de wagen aankomen en bevestigt met één tik dat u bent ingestapt.","Watch the car arrive, then confirm you're in with one tap.","Sie sehen das Auto kommen und bestätigen das Einsteigen mit einem Tipp.","Vea llegar el coche y confirme con un toque que ha subido."],
 fleet_eyebrow:["La flotte","De vloot","The fleet","Die Flotte","La flota"], fleet_title:["Trois classes, un seul niveau d'exigence","Drie klassen, één standaard","Three classes, one standard","Drei Klassen, ein Anspruch","Tres clases, un solo estándar"],
@@ -948,13 +964,23 @@ map_off:["La carte n'a pas pu se charger. Vérifiez votre connexion puis recharg
 addr_searching:["Recherche d'adresses…","Adressen zoeken…","Searching addresses…","Adressen werden gesucht…","Buscando direcciones…"]
 });
 let lang="fr"; try{ const l=localStorage.getItem("ritoova-lang"); if(LANGS.includes(l)) lang=l; }catch(e){}
-function t(k,v={}){ const row=T[k]; let s=row?(row[LANGS.indexOf(lang)]||row[0]):k; for(const x in v) s=s.split("{"+x+"}").join(v[x]); return s; }
+function t(k,v={}){ const row=T[k]; let s=row?(row[LANGS.indexOf(lang)]||row[0]):k; for(const x in v) s=s.split("{"+x+"}").join(v[x]); return fillSet(s); }
 const LOC={fr:"fr-BE",nl:"nl-BE",en:"en-GB",de:"de-BE",es:"es-ES"};
 
 /* ================= Tarifs ================= */
 // Commission totale 25 % : part A 7 %, part B 18 %. Chauffeur 75 %. Espèces : acompte de 25 % obligatoire par carte.
 const TARIF={pickup:2.95,day:2.00,night:2.40,min:10,commission:.25,partA:.07,partB:.18,deposit:.25,offerSeconds:20};
 const DRIVER_SHARE=1-TARIF.commission;
+// Tarifs réglables par l'admin (Admin > Tarifs et zone). Copie serveur : table « settings » (clé « pricing »).
+const SET_DEF={day:2.00,night:2.40,pickup:2.95,min:30,radius:30,cancelH:12,lateFee:50};
+var SET=(()=>{ try{ return {...SET_DEF,...JSON.parse(localStorage.getItem("ritoova-set")||"{}")}; }catch(e){ return {...SET_DEF}; } })();
+function applySet(v){ if(!v||typeof v!=="object") return; const o={...SET}; for(const k in SET_DEF){ const n=+v[k]; if(isFinite(n)&&n>=0) o[k]=n; } SET=o; try{ localStorage.setItem("ritoova-set",JSON.stringify(SET)); }catch(e){} try{ if(document.getElementById("ai-in")) staticText(); }catch(e){} }
+const ZONE_C={lat:50.8466,lng:4.3528}; // centre de Bruxelles (Grand-Place)
+function crowKm(a,b){ const R=6371,r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLng=(b.lng-a.lng)*r; const h=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLng/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+// Prise en charge dans la zone (rayon autour de Bruxelles). Exception : arrivée d'un vol (départ à l'aéroport).
+const zoneOk=req=>!!(req&&req.from)&&((req.type==="airport"&&req.dir==="from")||crowKm(req.from,ZONE_C)<=SET.radius);
+function fillSet(x){ if(!SET||x.indexOf("{")<0) return x; const m=n=>{ try{ return fmt(n); }catch(e){ return n+" €"; } };
+  return x.replace(/\{(MIN|CH|CF|RAD|PK|DAY|NIGHT)\}/g,(_,k)=>({MIN:m(SET.min),CH:SET.cancelH,CF:SET.lateFee,RAD:SET.radius,PK:m(SET.pickup),DAY:m(SET.day),NIGHT:m(SET.night)}[k])); }
 const CATS={business:{name:"Business",model:"Toyota Camry Hybrid",seats:4,bags:3,mult:1.00,profile:"sedan"},
   prestige:{name:"Prestige",model:"Mercedes Classe E",seats:4,bags:3,mult:1.35,profile:"long"},
   van:{name:"Van VIP",model:"Mercedes Viano / Classe V",seats:7,bags:7,mult:1.60,profile:"van"}};
@@ -1010,12 +1036,12 @@ function quote(req){
     const ri=roadInfo(req.from,req.to); kmv=Math.max(.5,ri?ri.km:km(req.from,req.to)); minutes=ri?Math.round(ri.min*1.15+4):Math.round(kmv/speedFor(kmv)*60+4);
     const ap=req.type==="airport"&&AIRPORTS[req.airport];
     if(ap&&inBrussels(req.dir==="to"?req.from:req.to)){ total=ap.fixed[req.cat]; lines.push(["Forfait "+ap.short+" · "+cat.name,total]); }
-    else{ const night=isNight(req.hour), rate=night?TARIF.night:TARIF.day, base=TARIF.pickup+kmv*rate;
-      lines.push(["Prise en charge",TARIF.pickup],[(Math.round(kmv*10)/10)+" km × "+fmt(rate)+(night?" (22h–6h)":""),kmv*rate]); total=base;
-      if(base<TARIF.min){ lines.push(["Minimum",TARIF.min-base]); total=TARIF.min; }
+    else{ const night=isNight(req.hour), rate=night?SET.night:SET.day, base=SET.pickup+kmv*rate;
+      lines.push(["Prise en charge",SET.pickup],[(Math.round(kmv*10)/10)+" km × "+fmt(rate)+(night?" (22h–6h)":""),kmv*rate]); total=base;
       if(cat.mult!==1){ lines.push([cat.name+" +"+Math.round((cat.mult-1)*100)+" %",total*(cat.mult-1)]); total*=cat.mult; } }
     const plan=subPlan(); if(plan&&plan.discount){ const d=total*plan.discount; lines.push([plan.name+" −"+plan.discount*100+" %",-d,true]); total-=d; }
   }
+  if(total<SET.min){ lines.push(["Course minimum",SET.min-total]); total=SET.min; }
   total=Math.round(total*100)/100;
   return {total,lines,km:Math.round(kmv*10)/10,minutes,deposit:Math.round(total*TARIF.deposit*100)/100};
 }
@@ -1521,7 +1547,7 @@ function mapNotice(){ document.querySelectorAll(".map-off").forEach(x=>x.hidden=
 
 
 let view="home";
-const ui={mode:"course",from:"Bruxelles-Midi (gare)",to:"Avenue Louise, Bruxelles",when:"now",time:"18:30",date:"",pay:"card",pax:"1",cat:"business",
+const ui={mode:"course",from:"Bruxelles-Midi (gare)",to:"Avenue Louise, Bruxelles",when:"now",time:"18:30",date:(()=>{ const d=new Date(Date.now()+864e5); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); })(),pay:"card",pax:"1",cat:"business",
   airport:"zav",dir:"to",apAddr:"Hôtel Amigo, Bruxelles",flight:"",tourFrom:"Hôtel Amigo, Bruxelles",tourTime:"10:00",paypal:false};
 
 function currentReq(){
@@ -1532,6 +1558,13 @@ function currentReq(){
   const p=place(ui.tourFrom); return {type:"tour",from:p,to:p,cat:ui.cat,hour};
 }
 const reqValid=r=>r.from&&r.to&&(r.type==="tour"||r.from.name!==r.to.name);
+const isSched=()=>ui.mode==="tour"||ui.when==="later";
+function whenAt(){ if(!isSched()) return null; const d=ui.date, h=ui.mode==="tour"?ui.tourTime:ui.time; if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d)||!/^\d{1,2}:\d{2}$/.test(h||"")) return NaN; return new Date(d+"T"+h.padStart(5,"0")).getTime(); }
+const whenBad=()=>{ if(!isSched()) return false; const w=whenAt(); return !isFinite(w)||w<Date.now()+30*60e3||w>Date.now()+180*864e5; };
+const fmtWhen=ms=>new Date(ms).toLocaleString(LOC[lang],{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const todayISO=()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+// Frais si le client annule tard : gratuit tant qu'aucun chauffeur n'a accepté, ou jusqu'à {CH} h avant l'heure prévue.
+function cancelFee(r){ if(!r||!r.q||!["accepted","arrived"].includes(r.status)) return 0; if(r.whenAt&&r.whenAt-Date.now()>=SET.cancelH*3600e3) return 0; return Math.round(r.q.total*SET.lateFee)/100; }
 
 /* ================= Répartition ================= */
 const rideById=id=>S.rides.find(r=>r.id===id);
@@ -1542,9 +1575,10 @@ function buildQueue(r){ return S.drivers.filter(d=>d.online&&!busy(d.id)&&canSer
 function offerNext(r){ r.offerIdx++; if(r.offerIdx>=r.queue.length){ r.status="nodriver"; r.offerTo=null; } else { r.offerTo=r.queue[r.offerIdx]; r.offerExp=Date.now()+TARIF.offerSeconds*1000; startRing(); } }
 function book(){
   const req=currentReq(); if(!reqValid(req)) return;
-  const sched=ui.mode==="tour"||ui.when==="later";
+  if(!zoneOk(req)){ toast(t("zone_out")); return; } if(whenBad()){ toast(t("date_past")); return; }
+  const sched=isSched(), wa=sched?whenAt():null;
   const r={id:CLOUD?newRideId():"R-"+(S.nextId++),user:me,...req,pay:ui.pay,pax:ui.pax,q:quote(req),status:"searching",driver:null,created:Date.now(),queue:[],offerIdx:-1,paid:false,plan:S.sub,scheduled:sched,
-    when:sched?((ui.mode==="tour"&&ui.date?ui.date+" ":"")+(ui.mode==="tour"?ui.tourTime:ui.time)):null};
+    when:sched?fmtWhen(wa):null,whenAt:wa};
   r.prefs={...ui.prefs}; r.forName=ui.prefs.forName; r.train=ui.mode==="course"&&isStation(req.from)?ui.train.trim().slice(0,20):""; r.pin=String(1000+Math.floor(Math.random()*9000)); 
   ui.prefs.forName="";
   r.queue=buildQueue(r); S.rides.push(r); S.current=r.id; offerNext(r); ui.paypal=false; save();
@@ -1558,7 +1592,7 @@ function setStatus(r,s){ const d=S.drivers.find(x=>x.id===r.driver); r.status=s;
   if(s==="arrived"){ d.lat=r.from.lat; d.lng=r.from.lng; }
   if(s==="done"){ d.lat=r.to.lat; d.lng=r.to.lng; r.paid=true; r.pts=r.user?Math.round(r.q.total):0; if(r.user&&r.user===me) S.points=(S.points||0)+r.pts; else if(r.user&&ACC[r.user]){ ACC[r.user].points=(ACC[r.user].points||0)+r.pts; saveAcc(); } toast(t("st_done")+" · "+fmt(r.q.total)); }
   save(); render(); }
-function cancelRide(id){ const r=rideById(id); if(r&&["searching","nodriver","accepted"].includes(r.status)){ r.status="cancelled"; r.offerTo=null; } S.current=null; save(); render(); }
+function cancelRide(id){ const r=rideById(id); if(r&&["searching","nodriver","accepted"].includes(r.status)){ r.cancelFee=cancelFee(r); r.status="cancelled"; r.offerTo=null; if(r.cancelFee) toast(t("cancel_fee_toast",{a:fmt(r.cancelFee)})); } S.current=null; save(); render(); }
 function retry(id){ const r=rideById(id); r.queue=buildQueue(r); r.offerIdx=-1; r.status="searching"; offerNext(r); save(); render(); }
 setInterval(()=>{ let ch=false; S.rides.forEach(r=>{ if(r.status==="searching"&&r.offerTo&&Date.now()>r.offerExp+(CLOUD?8000:0)&&(!CLOUD||r.user===me||myRole()==="admin")){ offerNext(r); ch=true; } }); if(ch) save(); render(true); },1000);
 
@@ -1697,7 +1731,7 @@ function bookingCard(el,lockMode){
   if(r&&(r.status!=="done"||!r.seen)&&r.status!=="cancelled"){
     el.innerHTML=statusCard(r);
     el.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{ const a=b.dataset.act;
-      if(a==="cancel") cancelRide(r.id); if(a==="retry") retry(r.id); if(a==="new"){ r.seen=true; S.current=null; save(); render(); }
+      if(a==="cancel"){ const f=cancelFee(r); if(f>0&&b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent=t("cancel_confirm",{a:fmt(f)}); b.classList.add("bad"); setTimeout(()=>{ if(b.isConnected){ b.dataset.armed=""; b.textContent=t("cancel"); b.classList.remove("bad"); } },5000); return; } cancelRide(r.id); } if(a==="retry") retry(r.id); if(a==="new"){ r.seen=true; S.current=null; save(); render(); }
       if(a==="sim10"){ r.tracking=true; r.eta=10; r.since=Date.now(); save(); render(); } if(a==="board") setStatus(r,"onboard"); });
     wireRide(el,r);
     return;
@@ -1715,10 +1749,12 @@ function bookingCard(el,lockMode){
   if(ui.mode==="tour") fields=`<div class="route">${addrField("f-tour","tourFrom","tour_addr","a","from_ph")}</div>`;
   const paxSel=`<div style="width:90px"><label for="f-pax">${t("pax")}</label><select id="f-pax">${[1,2,3,4,5,6,7].map(n=>`<option ${ui.pax==n?"selected":""}>${n}</option>`).join("")}</select></div>`;
   const whenRow=ui.mode==="tour"
-    ?`<div class="row" style="align-items:end"><div style="flex:1;min-width:130px"><label for="f-date">${t("date")}</label><input id="f-date" type="date" value="${ui.date}"></div><div style="width:110px"><label for="f-ttime">${t("time")}</label><input id="f-ttime" type="time" value="${ui.tourTime}"></div>${paxSel}</div>`
+    ?`<div class="row" style="align-items:end"><div style="flex:1;min-width:130px"><label for="f-date">${t("date")}</label><input id="f-date" type="date" min="${todayISO()}" value="${ui.date}"></div><div style="width:110px"><label for="f-ttime">${t("time")}</label><input id="f-ttime" type="time" value="${ui.tourTime}"></div>${paxSel}</div>`
     :`<div class="row" style="align-items:end"><div style="flex:1;min-width:170px"><label>${t("when")}</label><div class="seg" role="group"><button data-when="now" aria-pressed="${ui.when==="now"}">${t("now")}</button><button data-when="later" aria-pressed="${ui.when==="later"}">${t("later")}</button></div></div>
-      ${ui.when==="later"?`<div style="width:110px"><label for="f-time">${t("time")}</label><input id="f-time" type="time" value="${ui.time}"></div>`:""}${paxSel}</div>`;
-  const tooMany=+ui.pax>CATS[ui.cat].seats;
+      ${paxSel}</div>${ui.when==="later"?`<div class="row" style="align-items:end"><div style="flex:1;min-width:140px"><label for="f-date">${t("date")}</label><input id="f-date" type="date" min="${todayISO()}" value="${ui.date}"></div><div style="width:120px"><label for="f-time">${t("time")}</label><input id="f-time" type="time" value="${ui.time}"></div></div>`:""}`;
+  const tooMany=+ui.pax>CATS[ui.cat].seats, zOk=!ok||zoneOk(req), wBad=whenBad(), wa=isSched()&&!wBad?whenAt():null;
+  const rules=!q?"":!zOk?`<p class="note warn" role="alert">${t("zone_out")}</p>`:wBad?`<p class="note warn" role="alert">${t("date_past")}</p>`
+    :`<p class="small muted rules">${t("min_note")} · ${wa&&wa-Date.now()>SET.cancelH*3600e3?t("cancel_free_until",{d:fmtWhen(wa-SET.cancelH*3600e3)}):t("cancel_free_now")}</p>`;
   const trainRow=ui.mode==="course"&&isStation(req.from)?`<div><label for="f-train">${ICONS.train.replace('width="22" height="22"','width="14" height="14" style="vertical-align:-2px;margin-right:4px"')}${t("train")}</label><input id="f-train" data-keep="1" maxlength="20" autocomplete="off" spellcheck="false" value="${esc(ui.train)}" placeholder="Eurostar 9116"><p class="small muted" style="margin-top:6px">${t("train_note")}</p></div>`:"";
   el.innerHTML=`${lockMode?"":`<div class="tabs" role="group">${["course","airport","tour"].map(k=>`<button data-mode="${k}" aria-pressed="${ui.mode===k}">${t("tab_"+k)}</button>`).join("")}</div>`}
     ${fields}${trainRow}${whenRow}
@@ -1730,7 +1766,8 @@ function bookingCard(el,lockMode){
       :`<p class="small muted">${t("pick")}</p>`}
     <div><label>${t("pay")}</label><div class="seg" role="group"><button data-pay="card" aria-pressed="${ui.pay==="card"}">${t("card")}</button><button data-pay="cash" aria-pressed="${ui.pay==="cash"}">${t("cash")}</button></div></div>
     ${q&&ui.pay==="cash"?`<p class="note">${t("cash_note",{a:fmt(q.deposit),b:fmt(q.total-q.deposit)})}</p>`:""}
-    <button class="btn full big" id="go" ${q&&!tooMany?"":"disabled"}>${ui.pay==="card"?t("go_card"):t("go_cash",{a:q?fmt(q.deposit):""})}</button>
+    ${rules}
+    <button class="btn full big" id="go" ${q&&!tooMany&&zOk&&!wBad?"":"disabled"}>${ui.pay==="card"?t("go_card"):t("go_cash",{a:q?fmt(q.deposit):""})}</button>
     ${S.sub?`<p class="small disc">${t("sub_active",{p:subPlan().name})}</p>`:""}`;
   const on=(sel,fn)=>el.querySelectorAll(sel).forEach(b=>b.onclick=()=>{fn(b);render();});
   on("[data-mode]",b=>{ui.mode=b.dataset.mode;ui.paypal=false;}); on("[data-cat]",b=>{ui.cat=b.dataset.cat;ui.paypal=false;});
@@ -1750,7 +1787,7 @@ const FAQ=[
  ["Comment puis-je payer ?","Hoe kan ik betalen?","How can I pay?","Wie kann ich bezahlen?","¿Cómo puedo pagar?",
   "En ligne par carte (Visa, Mastercard, Maestro), Bancontact ou PayPal. Vous pouvez aussi payer en espèces : un acompte de 25 % est payé en ligne et le reste au chauffeur.","Online met kaart (Visa, Mastercard, Maestro), Bancontact of PayPal. U kunt ook contant betalen: een voorschot van 25 % online en de rest aan de chauffeur.","Online by card (Visa, Mastercard, Maestro), Bancontact or PayPal. You can also pay cash: a 25% deposit online and the rest to the driver.","Online per Karte (Visa, Mastercard, Maestro), Bancontact oder PayPal. Sie können auch bar zahlen: 25 % Anzahlung online, den Rest beim Fahrer.","En línea con tarjeta (Visa, Mastercard, Maestro), Bancontact o PayPal. También en efectivo: un anticipo del 25 % en línea y el resto al chófer."],
  ["Puis-je annuler ?","Kan ik annuleren?","Can I cancel?","Kann ich stornieren?","¿Puedo cancelar?",
-  "Oui, gratuitement tant qu'aucun chauffeur n'a accepté la course. Si aucun chauffeur n'est disponible, vous êtes remboursé en entier. Les règles complètes sont dans les conditions générales.","Ja, gratis zolang geen chauffeur de rit heeft aanvaard. Is er geen chauffeur beschikbaar, dan wordt u volledig terugbetaald. Alle regels staan in de algemene voorwaarden.","Yes, free of charge until a driver accepts the ride. If no driver is available, you get a full refund. The full rules are in the terms and conditions.","Ja, kostenlos, solange kein Fahrer die Fahrt angenommen hat. Ist kein Fahrer verfügbar, erhalten Sie den vollen Betrag zurück. Alle Regeln stehen in den AGB.","Sí, gratis mientras ningún chófer haya aceptado. Si no hay chófer disponible, se le reembolsa todo. Las reglas completas están en las condiciones generales."],
+  "Oui. C'est gratuit tant qu'aucun chauffeur n'a accepté la course et, pour une réservation à l'avance, jusqu'à {CH} h avant l'heure prévue. Après, {CF} % du prix sont dus. Si aucun chauffeur n'est disponible, vous êtes remboursé en entier.","Ja. Gratis zolang geen chauffeur de rit aanvaardde en, bij een vooraf geboekte rit, tot {CH} u voor het geplande uur. Daarna is {CF} % van de prijs verschuldigd. Is er geen chauffeur beschikbaar, dan wordt u volledig terugbetaald.","Yes. It's free until a driver accepts and, for advance bookings, up to {CH} h before the scheduled time. After that, {CF}% of the price is due. If no driver is available, you get a full refund.","Ja. Kostenlos, solange kein Fahrer angenommen hat, und bei Vorausbuchungen bis {CH} Std. vor der geplanten Zeit. Danach sind {CF} % des Preises fällig. Ist kein Fahrer verfügbar, erhalten Sie alles zurück.","Sí. Es gratis hasta que un chófer acepte y, en reservas anticipadas, hasta {CH} h antes de la hora prevista. Después se cobra el {CF} % del precio. Si no hay chófer disponible, se le reembolsa todo."],
  ["Combien de temps le chauffeur m'attend-il ?","Hoe lang wacht de chauffeur op mij?","How long does the driver wait?","Wie lange wartet der Fahrer?","¿Cuánto tiempo espera el chófer?",
   "60 minutes à l'aéroport à partir de l'atterrissage, 30 minutes à la gare avec votre numéro de train, et quelques minutes ailleurs.","60 minuten op de luchthaven vanaf de landing, 30 minuten in het station met uw treinnummer, en enkele minuten elders.","60 minutes at the airport from landing, 30 minutes at the station with your train number, and a few minutes elsewhere.","60 Minuten am Flughafen ab der Landung, 30 Minuten am Bahnhof mit Ihrer Zugnummer und einige Minuten anderswo.","60 minutos en el aeropuerto desde el aterrizaje, 30 minutos en la estación con su número de tren y unos minutos en otros lugares."],
  ["Comment reconnaître ma voiture ?","Hoe herken ik mijn wagen?","How do I recognise my car?","Wie erkenne ich mein Auto?","¿Cómo reconozco mi coche?",
@@ -1759,7 +1796,7 @@ const FAQ=[
   "Business et Prestige prennent 3 valises, le Van VIP jusqu'à 7. Le siège enfant est offert : cochez-le dans « Ma course, à ma façon ».","Business en Prestige nemen 3 koffers, de VIP-van tot 7. Het kinderzitje is gratis: vink het aan in 'Mijn rit, op mijn manier'.","Business and Prestige take 3 suitcases, the VIP Van up to 7. The child seat is free: tick it under 'My ride, my way'.","Business und Prestige nehmen 3 Koffer, der VIP-Van bis zu 7. Der Kindersitz ist gratis: wählen Sie ihn unter „Meine Fahrt, mein Stil“.","Business y Prestige llevan 3 maletas, la Van VIP hasta 7. La silla infantil es gratis: márquela en «Mi trayecto, a mi manera»."]];
 function renderFaq(){
   const i=LANGS.indexOf(lang), qi=i, ai=5+i;
-  $("faq").innerHTML=FAQ.map(f=>`<details><summary>${esc(f[qi])}</summary><p>${esc(f[ai])}</p></details>`).join("");
+  $("faq").innerHTML=FAQ.map(f=>`<details><summary>${esc(f[qi])}</summary><p>${fillSet(esc(f[ai]))}</p></details>`).join("");
   $("contact").innerHTML=`${CONTACT_EMAIL?`<a class="btn ghost small" href="mailto:${esc(CONTACT_EMAIL)}">${t("faq_contact")} · ${esc(CONTACT_EMAIL)}</a>`:""}<button type="button" class="btn ghost small" id="faq-ai">${t("faq_ask")}</button>`;
   $("faq-ai").onclick=()=>{ if($("ai").hidden) $("ai-fab").click(); };
 }
@@ -1815,6 +1852,12 @@ function staffGate(kind){
   const i=$("sg-in"); if(i) i.onclick=()=>openAuth(()=>render(),"acc_login");
   const o=$("sg-out"); if(o) o.onclick=()=>{ logout(); go(kind==="admin"?"admin":"driver"); };
 }
+function geoLine(d){ if(!CLOUD||myRole()!=="driver"||!d.online) return "";
+  if(!("geolocation" in navigator)) return `<p class="note warn">Ce navigateur ne peut pas partager votre position.</p>`;
+  if(geoState==="on") return `<p class="geo on"><i></i>Position partagée en direct avec Ritoova et vos clients en course.</p>`;
+  if(geoState==="denied") return `<p class="note warn" role="alert">Position bloquée : autorisez la localisation pour ce site dans les réglages du navigateur, puis repassez en service. Sans position, vous ne recevez pas les courses proches.</p>`;
+  if(geoState==="weak") return `<p class="geo"><i></i>Recherche du signal GPS…</p>`;
+  return `<p class="geo"><i></i>Autorisez la localisation quand le navigateur la demande.</p>`; }
 function renderDriver(){
   if(CLOUD&&!["driver","admin"].includes(myRole())){ if(me&&sb&&!renderDriver.rechecked){ renderDriver.rechecked=true; sb.auth.getUser().then(({data})=>{ if(data&&data.user) cloudLogin(data.user); }); } return staffGate("driver"); }
   if(CLOUD&&myRole()==="driver") S.me=myDriver();
@@ -1844,7 +1887,7 @@ function renderDriver(){
       ${active.status==="arrived"?(active.pin?`<p class="note">Demandez le code Ritoova au client avant de démarrer. Il peut aussi confirmer lui-même « Je suis monté » sur son téléphone.</p><div class="row" style="align-items:end;gap:8px"><div style="width:130px"><label for="d-pin">Code client</label><input id="d-pin" data-keep="1" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></div><button class="btn ok" id="d-pin-ok">Vérifier et démarrer</button></div><p class="small muted">Démo : le code de cette course est ${active.pin}.</p>`:`<p class="note">En attente : le client confirme lui-même « Je suis monté » sur son téléphone.</p><button class="btn ghost small" id="d-force">Le client est à bord (sans confirmation)</button>`)
         :`<button class="btn" id="d-next">${active.status==="accepted"?"Je suis arrivé au départ":"Terminer la course"}</button>`}`; }
   else main=`<h3>${d.online?"En attente de demandes":"Vous êtes hors service"}</h3><p class="muted">${d.online?"Une alerte sonne dès qu'un client proche réserve dans votre classe.":"Passez en service pour recevoir des demandes."}</p><p class="note">Pour tester : réservez dans « Réserver », puis revenez ici. Le point rouge montre quel chauffeur reçoit la demande.</p>`;
-  $("driver-panel").innerHTML=`<div class="row between"><div class="driver-line"><div class="avatar">${initials(d.name)}</div><div><b>${esc(d.name)}</b><div class="small muted">${CATS[d.cat].model} · ${d.plate}</div></div></div><label class="switch"><input type="checkbox" id="d-online" ${d.online?"checked":""} ${active?"disabled":""}>${d.online?"En service":"Hors service"}</label></div>${main}`;
+  $("driver-panel").innerHTML=`<div class="row between"><div class="driver-line"><div class="avatar">${initials(d.name)}</div><div><b>${esc(d.name)}</b><div class="small muted">${CATS[d.cat].model} · ${d.plate}</div></div></div><label class="switch"><input type="checkbox" id="d-online" ${d.online?"checked":""} ${active?"disabled":""}>${d.online?"En service":"Hors service"}</label></div>${geoLine(d)}${main}`;
   $("d-online").onchange=e=>{d.online=e.target.checked; if(d.online) audioCtx(); save();render();};
   $("d-acc")&&($("d-acc").onclick=()=>respond(offer.id,true)); $("d-ref")&&($("d-ref").onclick=()=>respond(offer.id,false));
   $("d-next")&&($("d-next").onclick=()=>setStatus(active,active.status==="accepted"?"arrived":"done")); $("d-force")&&($("d-force").onclick=()=>setStatus(active,"onboard"));
@@ -1941,7 +1984,8 @@ function renderAdmin(){
     <div class="stack"><h3>Courses</h3><div class="tablewrap"><table style="min-width:980px"><thead><tr><th>N°</th><th>Type</th><th>Trajet</th><th>Chauffeur</th><th>État</th><th>Paiement</th><th class="num">Prix</th><th class="num">Chauffeur 75 %</th><th class="num">Part A 7 %</th><th class="num">Part B 18 %</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   $("a-gm").onsubmit=async(e)=>{ e.preventDefault(); const v=$("a-gmkey").value.trim(); if(!v) return; try{ localStorage.setItem("ritoova-gmkey",v); }catch(er){} toast("Connexion à Google Maps…"); await reloadMaps(); toast(RM.g?"Google Maps activé":"Clé refusée : carte gratuite gardée"); };
   if($("a-gmdel")) $("a-gmdel").onclick=async()=>{ try{ localStorage.removeItem("ritoova-gmkey"); }catch(er){} await reloadMaps(); toast("Clé retirée : carte gratuite OpenFreeMap"); };
-  { const head=$("admin-root").firstElementChild, box=document.createElement("div"); box.className="stack"; box.id="adm-apps"; head.after(box); renderAdmApps(); wireRevoke(); }
+  { const head=$("admin-root").firstElementChild, box=document.createElement("div"); box.className="stack"; box.id="adm-apps"; head.after(box); renderAdmApps(); wireRevoke();
+    const pr=document.createElement("div"); pr.className="card"; pr.id="adm-price"; box.after(pr); renderAdmPrice(); }
   if(CLOUD){ $("a-reset").remove(); } else $("a-reset").onclick=()=>{ S=seed(); if(me&&ACC[me]){ S.points=ACC[me].points||0; S.sub=ACC[me].sub||null; S.fav=ACC[me].fav||null; } syncSubs(); save(); render(); toast("Démo réinitialisée"); };
 }
 
@@ -2160,9 +2204,9 @@ function initTour3D(){
 let aiTurns=[], aiCtl=null, sampleFn=null;
 const LANGNAME={fr:"français",nl:"néerlandais",en:"anglais",de:"allemand",es:"espagnol"};
 const aiRules=()=>`Tu es l'assistante de Ritoova, service de chauffeurs privés en Belgique et vers l'Europe. Réponds TOUJOURS en ${LANGNAME[lang]}, en 1 à 4 phrases courtes, aimables et précises, sans mise en forme Markdown. Si une information manque, propose de contacter Ritoova. N'invente rien en dehors de ces faits.
-Faits : prise en charge 2,95 €, 2,00 €/km de jour, 2,40 €/km de nuit (22h-6h), minimum 10 €. Classes : Business (Toyota Camry, tarif de base, 4 places), Prestige (Mercedes Classe E, +35 %), Van VIP (Mercedes Viano/Classe V, 7 places, +60 %). Aéroports au forfait depuis les 19 communes de Bruxelles : Zaventem 45/60/75 €, Charleroi 95/125/145 € (Business/Prestige/Van), 60 min d'attente offertes à partir de l'atterrissage. Hors Bruxelles : prix au km. Tour Bruxelles Signature 2 h : 200 € Business, 260 € Prestige, 300 € Van, 8 arrêts dans l'ordre (Grand-Place et Manneken-Pis, Mont des Arts, Palais royal, Sablon, Parlement européen, Cinquantenaire, Basilique de Koekelberg, Atomium), départ et retour à l'hôtel, chauffeur guide. Paiement par carte/PayPal ; en espèces, 25 % d'acompte obligatoire payé en ligne à la réservation et le reste au chauffeur. Boissons toujours offertes, chauffeurs en costume. Le client voit le taxi en direct à partir de 10 min avant la prise en charge, puis appuie sur « Je suis monté ». Destinations dans toute l'Europe. Pour un prix précis entre deux lieux, utilise l'outil estimer_prix. Si le client veut réserver, utilise l'outil preparer_reservation : il remplit le formulaire sur la page, puis dis au client de vérifier et de payer.
-Paiement : en ligne par carte (Visa, Mastercard, Maestro), Bancontact ou PayPal ; en espèces, 25 % payés en ligne à la réservation et le reste au chauffeur. Annulation gratuite tant qu'aucun chauffeur n'a accepté, remboursement intégral si aucun chauffeur. E-mail de confirmation après paiement. Compte : prénom, nom, adresse, e-mail, mot de passe, téléphone facultatif ; connexion possible avec Google, Apple ou Facebook ; « Mot de passe oublié ? » envoie un lien par e-mail. Pourboire facultatif en fin de course (100 % au chauffeur).
-Exclusivités Ritoova : ambiance sur mesure (calme, silence total, bavard ou « je travaille » ; musique jazz, classique, lounge, radio ou aucune ; température 18 à 24 °C ; boisson offerte au choix : eau, eau pétillante, soda ou pralines belges), siège enfant offert, animaux acceptés, « nuit sûre » (le chauffeur attend que le client soit rentré chez lui), réservation pour un proche (son prénom est donné au chauffeur), code de sécurité à 4 chiffres à chaque course, numéro de train vérifié par le chauffeur (30 min d'attente offertes à la gare), prix bouclier : aucune majoration même sous la pluie, les soirs de match, à Nouvel An ou pendant les grèves, note du chauffeur et pourboire 100 % pour lui, reçu avec TVA 6 %, chauffeur favori en priorité.`;
+Faits : prise en charge ${fmt(SET.pickup)}, ${fmt(SET.day)}/km de jour, ${fmt(SET.night)}/km de nuit (22h-6h), toute course coûte au minimum ${fmt(SET.min)}. Prise en charge uniquement dans un rayon de ${SET.radius} km autour de Bruxelles (sauf arrivée d'un vol) ; la destination peut être partout en Europe. Classes : Business (Toyota Camry, tarif de base, 4 places), Prestige (Mercedes Classe E, +35 %), Van VIP (Mercedes Viano/Classe V, 7 places, +60 %). Aéroports au forfait depuis les 19 communes de Bruxelles : Zaventem 45/60/75 €, Charleroi 95/125/145 € (Business/Prestige/Van), 60 min d'attente offertes à partir de l'atterrissage. Hors Bruxelles : prix au km. Tour Bruxelles Signature 2 h : 200 € Business, 260 € Prestige, 300 € Van, 8 arrêts dans l'ordre (Grand-Place et Manneken-Pis, Mont des Arts, Palais royal, Sablon, Parlement européen, Cinquantenaire, Basilique de Koekelberg, Atomium), départ et retour à l'hôtel, chauffeur guide. Paiement par carte/PayPal ; en espèces, 25 % d'acompte obligatoire payé en ligne à la réservation et le reste au chauffeur. Boissons toujours offertes, chauffeurs en costume. Le client voit le taxi en direct à partir de 10 min avant la prise en charge, puis appuie sur « Je suis monté ». Destinations dans toute l'Europe. Pour un prix précis entre deux lieux, utilise l'outil estimer_prix. Si le client veut réserver, utilise l'outil preparer_reservation : il remplit le formulaire sur la page, puis dis au client de vérifier et de payer.
+Paiement : en ligne par carte (Visa, Mastercard, Maestro), Bancontact ou PayPal ; en espèces, 25 % payés en ligne à la réservation et le reste au chauffeur. Annulation gratuite tant qu'aucun chauffeur n'a accepté et jusqu'à ${SET.cancelH} h avant l'heure prévue pour une réservation à l'avance ; après, ${SET.lateFee} % du prix sont dus ; remboursement intégral si aucun chauffeur. E-mail de confirmation après paiement. Compte : prénom, nom, e-mail et mot de passe, téléphone facultatif ; « Mot de passe oublié ? » envoie un lien par e-mail. Pourboire facultatif en fin de course (100 % au chauffeur).
+Exclusivités Ritoova : ambiance sur mesure (calme, silence total, bavard ou « je travaille » ; musique jazz, classique, lounge, radio ou aucune ; température 18 à 24 °C ; boisson offerte au choix : eau, eau pétillante, soda ou pralines belges), siège enfant offert, animaux acceptés, « nuit sûre » (le chauffeur attend que le client soit rentré chez lui), réservation pour un proche (son prénom est donné au chauffeur), code de sécurité à 4 chiffres à chaque course, numéro de train vérifié par le chauffeur (30 min d'attente offertes à la gare), prix bouclier : le prix affiché à la réservation est garanti, sans majoration selon la météo, les matchs ou les grèves, note du chauffeur et pourboire 100 % pour lui, reçu avec TVA 6 %, chauffeur favori en priorité.`;
 function aiMsg(role,text){ const d=document.createElement("div"); d.className="m "+(role==="user"?"me":"bot"); if(text) d.textContent=text; else d.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
   if(role==="user") $("ai-msgs").append(d); else { const w=document.createElement("div"); w.className="mrow"; w.innerHTML='<span class="ai-av sm" aria-hidden="true"></span>'; w.append(d); $("ai-msgs").append(w); }
   $("ai-msgs").scrollTop=1e6; return d; }
@@ -2380,7 +2424,7 @@ const SUPABASE_URL="https://rplbywrrophucvqovaao.supabase.co";
 const SUPABASE_KEY="sb_publishable_6CaE1UbqdE3hsjLhAQJW8A_hJAmeQSZ";
 const SB_LIB="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
 const CLOUD=!!(SUPABASE_URL&&SUPABASE_KEY);
-let sb=null, sbReady=null; const SENT={}; let pushTm=null, geoWatch=null, geoLast=0;
+let sb=null, sbReady=null; const SENT={}; let pushTm=null, geoWatch=null, geoLast=0, geoState="off";
 Object.assign(T,{
   au_confirm_t:L5("Confirmez votre adresse e-mail","Bevestig uw e-mailadres","Confirm your email address","Bestätigen Sie Ihre E-Mail-Adresse","Confirme su correo"),
   au_confirm_d:L5("Nous avons envoyé un lien à {m}. Cliquez dessus pour activer votre compte, puis connectez-vous.","We hebben een link gestuurd naar {m}. Klik erop om uw account te activeren en log daarna in.","We sent a link to {m}. Click it to activate your account, then log in.","Wir haben einen Link an {m} gesendet. Klicken Sie darauf, um Ihr Konto zu aktivieren, und melden Sie sich dann an.","Hemos enviado un enlace a {m}. Haga clic para activar su cuenta y luego inicie sesión."),
@@ -2430,6 +2474,7 @@ const rideFromRow=x=>({...x.data,id:x.id,status:x.status,driver:x.driver_id,offe
 const driverFromRow=x=>({id:x.id,name:x.name,cat:x.cat,plate:x.plate,online:x.online,lat:x.lat,lng:x.lng,heading:x.heading||0});
 async function cloudPull(){
   if(!sb) return;
+  try{ const {data:st}=await sb.from("settings").select("value").eq("key","pricing").maybeSingle(); if(st&&st.value) applySet(st.value); }catch(e){}
   const {data:ds}=await sb.from("drivers").select("*").order("id");
   if(ds&&ds.length){ S.drivers=ds.map(driverFromRow); if(!S.drivers.some(d=>d.id===S.me)) S.me=myDriver()||S.drivers[0].id; }
   if(me){ const {data:rs,error}=await sb.from("rides").select("*").order("created_at",{ascending:true}).limit(300);
@@ -2447,6 +2492,7 @@ function cloudListen(){
       if(i>=0) S.rides[i]=r; else S.rides.push(r);
       if(r.status==="searching"&&r.offerTo&&r.offerTo===myDriver()) startRing(); rideAlerts();
       try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} render(true); })
+    .on("postgres_changes",{event:"*",schema:"public",table:"settings"},p=>{ if(p.new&&p.new.key==="pricing"){ applySet(p.new.value); render(true); } })
     .on("postgres_changes",{event:"*",schema:"public",table:"driver_applications"},()=>{ if(myRole()==="admin"){ ADM.apps=null; } JOIN.app=undefined; render(true); })
     .on("postgres_changes",{event:"*",schema:"public",table:"drivers"},p=>{ const x=p.new&&p.new.id?p.new:null; if(!x) return;
       const d=driverFromRow(x), i=S.drivers.findIndex(q=>q.id===d.id); if(i>=0) S.drivers[i]=d; else S.drivers.push(d); render(true); })
@@ -2461,7 +2507,9 @@ function cloudPush(){
       if(!(r.user===me||adm||(md&&(r.driver===md||r.offerTo===md)))) continue;
       const js=JSON.stringify(r); if(SENT[r.id]===js) continue; SENT[r.id]=js;
       const {error}=await sb.rpc("save_ride",{p_id:r.id,p_data:r});
-      if(error){ console.warn("save_ride",r.id,error.message); delete SENT[r.id]; if(/refus|Accès|invalide/i.test(error.message)) cloudPull().then(()=>render(true)); } }
+      if(error){ console.warn("save_ride",r.id,error.message); delete SENT[r.id];
+        if(/zone|minimum|Prix|Heure|incompl/i.test(error.message)&&r.user===me){ S.rides=S.rides.filter(x=>x.id!==r.id); if(S.current===r.id) S.current=null; toast(t("book_refused",{m:error.message})); render(); }
+        else if(/refus|Accès|invalide/i.test(error.message)) cloudPull().then(()=>render(true)); } }
     if(md){ const d=S.drivers.find(x=>x.id===md); if(d){ const js=JSON.stringify([d.online,d.lat,d.lng]); if(SENT["d:"+md]!==js){ SENT["d:"+md]=js;
       await sb.from("drivers").update({online:d.online,lat:d.lat,lng:d.lng,heading:d.heading||0,updated_at:new Date().toISOString()}).eq("id",md); } } }
   },250);
@@ -2469,10 +2517,10 @@ function cloudPush(){
 // Position GPS réelle du chauffeur connecté et en service
 function driverGeo(on){
   if(!CLOUD||!("geolocation" in navigator)) return;
-  if(on&&geoWatch===null){ geoWatch=navigator.geolocation.watchPosition(p=>{ const d=S.drivers.find(x=>x.id===myDriver()); if(!d) return;
+  if(on&&geoWatch===null){ geoState="wait"; geoWatch=navigator.geolocation.watchPosition(p=>{ if(geoState!=="on"){ geoState="on"; render(); } const d=S.drivers.find(x=>x.id===myDriver()); if(!d) return;
       d.lat=p.coords.latitude; d.lng=p.coords.longitude; if(p.coords.heading!=null&&!isNaN(p.coords.heading)) d.heading=p.coords.heading;
-      if(Date.now()-geoLast>8000){ geoLast=Date.now(); save(); } },()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:20000}); }
-  if(!on&&geoWatch!==null){ navigator.geolocation.clearWatch(geoWatch); geoWatch=null; }
+      if(Date.now()-geoLast>8000){ geoLast=Date.now(); save(); } },e=>{ const n=e&&e.code===1?"denied":"weak"; if(geoState!==n){ geoState=n; render(); } },{enableHighAccuracy:true,maximumAge:5000,timeout:20000}); }
+  if(!on&&geoWatch!==null){ navigator.geolocation.clearWatch(geoWatch); geoWatch=null; geoState="off"; }
 }
 // Bandeau hors ligne
 function netBanner(){ let b=document.getElementById("offline"); const off=!navigator.onLine;
@@ -2497,6 +2545,18 @@ async function cloudStart(){
   cloudListen();
 }
 
+
+Object.assign(T,{
+  zone_out:L5("Départ hors zone : Ritoova prend en charge les clients dans un rayon de {RAD} km autour de Bruxelles (et à l'arrivée des vols).","Vertrek buiten de zone: Ritoova haalt klanten op binnen {RAD} km rond Brussel (en bij aankomende vluchten).","Pickup outside our area: Ritoova picks up within {RAD} km of Brussels (and from arriving flights).","Abholung außerhalb des Gebiets: Ritoova holt im Umkreis von {RAD} km um Brüssel ab (und bei ankommenden Flügen).","Recogida fuera de zona: Ritoova recoge en un radio de {RAD} km alrededor de Bruselas (y en vuelos que llegan)."),
+  date_past:L5("Choisissez une date et une heure au moins 30 minutes à l'avance.","Kies een datum en uur minstens 30 minuten vooraf.","Choose a date and time at least 30 minutes ahead.","Wählen Sie Datum und Uhrzeit mindestens 30 Minuten im Voraus.","Elija fecha y hora con al menos 30 minutos de antelación."),
+  min_note:L5("Course minimum {MIN}","Minimumrit {MIN}","Minimum fare {MIN}","Mindestpreis {MIN}","Trayecto mínimo {MIN}"),
+  cancel_free_until:L5("annulation gratuite jusqu'au {d}","gratis annuleren tot {d}","free cancellation until {d}","kostenlos stornierbar bis {d}","cancelación gratis hasta el {d}"),
+  cancel_free_now:L5("annulation gratuite tant qu'aucun chauffeur n'a accepté","gratis annuleren zolang geen chauffeur aanvaardde","free cancellation until a driver accepts","kostenlos stornierbar, bis ein Fahrer annimmt","cancelación gratis hasta que un chófer acepte"),
+  cancel_confirm:L5("Confirmer : frais de {a}","Bevestigen: kosten {a}","Confirm: {a} fee","Bestätigen: Gebühr {a}","Confirmar: cargo de {a}"),
+  cancel_fee_toast:L5("Course annulée · frais d'annulation {a}","Rit geannuleerd · kosten {a}","Ride cancelled · {a} fee","Fahrt storniert · Gebühr {a}","Trayecto cancelado · cargo {a}"),
+  au_err_phone:L5("Ce numéro de téléphone n'est pas valide.","Dit telefoonnummer is ongeldig.","This phone number isn't valid.","Diese Telefonnummer ist ungültig.","Este número de teléfono no es válido."),
+  book_refused:L5("Réservation refusée : {m}","Reservering geweigerd: {m}","Booking refused: {m}","Buchung abgelehnt: {m}","Reserva rechazada: {m}"),
+});
 /* ================= Devenir chauffeur (candidature) + validation par l'admin ================= */
 const JL=(fr,nl,en)=>[fr,nl,en,en,en];
 Object.assign(T,{
@@ -2651,6 +2711,51 @@ async function joinSend(){
   }catch(e){ console.warn(e); JOIN.busy=""; JOIN.err=/duplicate|one_pending/.test(e.message||"")?t("jn_pending_t"):t("jn_err_send"); root.dataset.k=""; render(); }
 }
 
+
+/* ---------- Admin : tarifs et zone (+ conseils) ---------- */
+const PR_FIELDS=[["day","Prix au km · jour","€/km",0.5,10,0.05],["night","Prix au km · nuit (22 h-6 h)","€/km",0.5,10,0.05],["pickup","Prise en charge","€",0,20,0.05],
+  ["min","Course minimum","€",0,200,1],["radius","Zone de prise en charge","km autour de Bruxelles",5,300,1],["cancelH","Annulation gratuite jusqu'à","heures avant",0,72,1],["lateFee","Frais d'annulation tardive","% du prix",0,100,5]];
+function admTip(){
+  const now=Date.now(), D=864e5, cur=S.rides.filter(r=>r.created>now-14*D&&!r.example), prev=S.rides.filter(r=>r.created>now-28*D&&r.created<=now-14*D&&!r.example);
+  const nod=cur.filter(r=>r.status==="nodriver").length, can=cur.filter(r=>r.status==="cancelled").length;
+  if(cur.length<5) return "Pas encore assez de courses pour juger (moins de 5 en 14 jours) : gardez ce tarif et observez.";
+  if(nod/cur.length>0.25) return `${Math.round(nod/cur.length*100)} % des demandes des 14 derniers jours sont restées sans chauffeur : la demande dépasse l'offre. Vous pouvez monter de 0,10 à 0,20 €/km, ou ajouter un chauffeur.`;
+  if(prev.length>=5&&cur.length>prev.length*1.3) return `Les demandes augmentent (${cur.length} contre ${prev.length} les 14 jours d'avant) et vos chauffeurs suivent. Vous pouvez tester +0,10 €/km, ou garder le prix pour fidéliser.`;
+  if(prev.length>=5&&cur.length<prev.length*0.7) return `Les demandes baissent (${cur.length} contre ${prev.length} les 14 jours d'avant). Une baisse de 0,10 €/km peut relancer les réservations.`;
+  if(can/cur.length>0.3) return `Beaucoup d'annulations (${Math.round(can/cur.length*100)} %) : le prix fait peut-être hésiter après coup. Comparez avec un taxi classique sur les mêmes trajets.`;
+  return `Activité stable (${cur.length} demandes en 14 jours) : pas besoin de changer le tarif.`; }
+function admExamples(){ const keep=SET; SET={...SET,...ADM.draft}; let h="";
+  try{ [["Bruxelles-Midi (gare)","Avenue Louise, Bruxelles"],["Bruxelles-Midi (gare)","Leuven, station"],["Grand-Place, Bruxelles","Antwerpen-Centraal"],["Schuman, quartier européen","Paris, Gare du Nord"]].forEach(([a,b])=>{
+      const A=place(a),B=place(b); if(!A||!B) return; const q=quote({type:"course",from:A,to:B,cat:"business",hour:14});
+      h+=`<div><span>${esc(a.split(",")[0])} → ${esc(b.split(",")[0])} <span class="muted">· ${q.km} km</span></span><b>${fmt(q.total)}</b></div>`; }); }finally{ SET=keep; }
+  return h; }
+function renderAdmPrice(){
+  const el=$("adm-price"); if(!el) return; ADM.draft=ADM.draft||{...SET}; const d=ADM.draft;
+  el.innerHTML=`<div class="row between"><h3>Tarifs et zone</h3><span class="small muted">S'applique aux nouvelles réservations, tout de suite</span></div>
+    <div class="prgrid">${PR_FIELDS.map(([k,l,u,mi,ma,st])=>`<div><label for="pr-${k}">${l} <span class="unit">${u}</span></label><input id="pr-${k}" data-pr="${k}" type="number" inputmode="decimal" min="${mi}" max="${ma}" step="${st}" value="${d[k]}">
+      ${k==="day"?`<div class="stepper"><button type="button" class="btn ghost small" data-step="-0.1">−0,10 €</button><button type="button" class="btn ghost small" data-step="0.1">+0,10 €</button></div>`:""}</div>`).join("")}</div>
+    <div class="stack" style="gap:6px"><span class="small muted">Exemples en Business avec ces réglages (la journée)</span><div class="prex" id="pr-ex">${admExamples()}</div></div>
+    <div class="row" style="gap:10px"><button class="btn" id="pr-save">Enregistrer les tarifs</button><button class="btn ghost" id="pr-reset">Annuler les changements</button></div>
+    <p class="tipnow" id="pr-tip"><b>Conseil du moment.</b> ${esc(admTip())}</p>
+    <details class="tips"><summary>Conseils pour ajuster le prix</summary><ul>
+      <li>Changez par petites étapes (0,10 €/km) et attendez 1 à 2 semaines avant de juger.</li>
+      <li>Périodes souvent chargées : fêtes de fin d'année, salons et sommets européens, grands concerts, départs et retours de vacances (aéroports). Vous pouvez monter un peu.</li>
+      <li>Périodes plus calmes : janvier, février, et l'été en semaine. Une petite baisse aide à remplir l'agenda.</li>
+      <li>Beaucoup de demandes « sans chauffeur » : montez le prix ou recrutez. Peu de demandes : baissez légèrement.</li>
+      <li>Comparez de temps en temps avec un taxi classique sur les mêmes trajets pour rester attractif.</li>
+      <li>Le prix vu par le client au moment de réserver ne change plus. Les forfaits aéroport et le tour ne dépendent pas du prix au km.</li>
+    </ul></details>`;
+  const ex=()=>{ $("pr-ex").innerHTML=admExamples(); };
+  el.querySelectorAll("[data-pr]").forEach(i=>i.addEventListener("input",()=>{ const n=parseFloat(String(i.value).replace(",",".")); if(isFinite(n)) d[i.dataset.pr]=n; ex(); }));
+  el.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{ const st=+b.dataset.step; d.day=Math.max(0.5,Math.round((d.day+st)*100)/100); d.night=Math.max(0.5,Math.round((d.night+st)*100)/100); $("pr-day").value=d.day; $("pr-night").value=d.night; ex(); });
+  $("pr-reset").onclick=()=>{ ADM.draft={...SET}; renderAdmPrice(); };
+  $("pr-save").onclick=async()=>{ const v={};
+    for(const [k,l,,mi,ma] of PR_FIELDS){ const n=+d[k]; if(!isFinite(n)||n<mi||n>ma){ toast(`${l} : entre ${mi} et ${ma}`); $("pr-"+k).focus(); return; } v[k]=Math.round(n*100)/100; }
+    if(v.night<v.day){ toast("Le prix de nuit ne peut pas être plus bas que le prix de jour"); return; }
+    const b=$("pr-save"); b.disabled=true; b.textContent="Enregistrement…";
+    if(CLOUD){ const {error}=await sb.from("settings").upsert({key:"pricing",value:v,updated_at:new Date().toISOString()}); if(error){ toast(error.message); b.disabled=false; b.textContent="Enregistrer les tarifs"; return; } }
+    applySet(v); ADM.draft={...SET}; lastSig=""; render(true); toast("Tarifs enregistrés : visibles tout de suite par les clients"); };
+}
 /* ---------- Admin : candidatures et accès chauffeurs ---------- */
 const ADM={apps:null,accts:null,loading:false,open:null};
 async function admLoad(){ if(!CLOUD||!sb||myRole()!=="admin"||ADM.loading) return; ADM.loading=true;
@@ -2716,7 +2821,7 @@ Object.assign(T,{
   acc_addr:L5("Adresse","Adres","Address","Adresse","Dirección"),
   acc_addr_ph:L5("Rue, numéro, code postal, ville","Straat, nummer, postcode, gemeente","Street, number, postcode, city","Straße, Nr., PLZ, Ort","Calle, número, código postal, ciudad"),
   acc_opt:L5("facultatif","optioneel","optional","optional","opcional"),
-  acc_err_fields:L5("Remplissez le prénom, le nom, l'adresse, l'e-mail et un mot de passe de 8 caractères minimum.","Vul voornaam, naam, adres, e-mail en een wachtwoord van minstens 8 tekens in.","Fill in first name, last name, address, email and a password of at least 8 characters.","Bitte Vorname, Nachname, Adresse, E-Mail und ein Passwort mit mindestens 8 Zeichen angeben.","Complete nombre, apellidos, dirección, correo y una contraseña de al menos 8 caracteres."),
+  acc_err_fields:L5("Remplissez le prénom, le nom, l'e-mail et un mot de passe de 8 caractères minimum.","Vul voornaam, naam, e-mail en een wachtwoord van minstens 8 tekens in.","Fill in first name, last name, email and a password of at least 8 characters.","Bitte Vorname, Nachname, E-Mail und ein Passwort mit mindestens 8 Zeichen eingeben.","Indique nombre, apellido, correo y una contraseña de al menos 8 caracteres."),
   au_with:L5("Continuer avec {p}","Doorgaan met {p}","Continue with {p}","Weiter mit {p}","Continuar con {p}"),
   au_forgot:L5("Mot de passe oublié ?","Wachtwoord vergeten?","Forgot password?","Passwort vergessen?","¿Olvidó su contraseña?"),
   au_forgot_t:L5("Mot de passe oublié","Wachtwoord vergeten","Forgot your password","Passwort vergessen","Contraseña olvidada"),
@@ -2851,11 +2956,11 @@ Object.assign(T,{
   ai_go_btn:L5("Ouvrir","Openen","Open","Öffnen","Abrir"),
   ab_price:L5("{a} → {b} : {p}. Prix fixe, environ {km} km et {m} min.","{a} → {b}: {p}. Vaste prijs, ongeveer {km} km en {m} min.","{a} → {b}: {p}. Fixed price, about {km} km and {m} min.","{a} → {b}: {p}. Festpreis, etwa {km} km und {m} Min.","{a} → {b}: {p}. Precio fijo, unos {km} km y {m} min."),
   ab_noplace:L5("Je n'ai pas trouvé « {x} ». Essayez avec une ville, une gare ou une adresse plus précise, ou tapez-la dans le formulaire de réservation.","Ik vond « {x} » niet. Probeer een stad, station of preciezer adres, of typ het in het reserveringsformulier.","I couldn't find “{x}”. Try a city, station or a more precise address, or type it in the booking form.","Ich habe „{x}“ nicht gefunden. Versuchen Sie eine Stadt, einen Bahnhof oder eine genauere Adresse.","No encontré «{x}». Pruebe con una ciudad, estación o dirección más precisa, o escríbala en el formulario."),
-  ab_prices:L5("Prise en charge 2,95 €, puis 2,00 €/km le jour et 2,40 €/km la nuit (22 h-6 h), minimum 10 €. Prestige +35 %, Van VIP +60 %. Le prix est fixé avant de partir. Donnez-moi un départ et une arrivée pour un prix exact.","Instap 2,95 €, dan 2,00 €/km overdag en 2,40 €/km 's nachts (22-6 u), minimum 10 €. Prestige +35 %, VIP-van +60 %. De prijs ligt vast vóór vertrek. Geef me vertrek en bestemming voor een exacte prijs.","Pickup €2.95, then €2.00/km by day and €2.40/km at night (10pm-6am), minimum €10. Prestige +35%, VIP Van +60%. The price is fixed before you leave. Give me a start and destination for an exact price.","Grundpreis 2,95 €, dann 2,00 €/km tagsüber, 2,40 €/km nachts (22-6 Uhr), mindestens 10 €. Prestige +35 %, VIP-Van +60 %. Der Preis steht vor der Fahrt fest. Nennen Sie Start und Ziel für einen genauen Preis.","Bajada 2,95 €, luego 2,00 €/km de día y 2,40 €/km de noche (22-6 h), mínimo 10 €. Prestige +35 %, Van VIP +60 %. El precio se fija antes de salir. Dígame origen y destino para un precio exacto."),
+  ab_prices:L5("Prise en charge {PK}, puis {DAY}/km le jour et {NIGHT}/km la nuit (22 h-6 h). Course minimum {MIN}. Prestige +35 %, Van VIP +60 %. Le prix est fixé avant de partir. Donnez-moi un départ et une arrivée pour un prix exact.","Instap {PK}, dan {DAY}/km overdag en {NIGHT}/km 's nachts (22-6 u). Minimumrit {MIN}. Prestige +35 %, Van VIP +60 %. De prijs ligt vast voor vertrek. Geef een vertrek en aankomst voor een exacte prijs.","Pickup {PK}, then {DAY}/km by day and {NIGHT}/km at night (10 pm-6 am). Minimum fare {MIN}. Prestige +35%, Van VIP +60%. The price is fixed before you leave. Give me a pickup and drop-off for an exact price.","Grundpreis {PK}, dann {DAY}/km tagsüber und {NIGHT}/km nachts (22-6 Uhr). Mindestpreis {MIN}. Prestige +35 %, Van VIP +60 %. Der Preis steht vor der Fahrt fest. Nennen Sie Start und Ziel für einen genauen Preis.","Bajada {PK}, luego {DAY}/km de día y {NIGHT}/km de noche (22-6 h). Trayecto mínimo {MIN}. Prestige +35 %, Van VIP +60 %. El precio se fija antes de salir. Indique origen y destino para un precio exacto."),
   ab_airport:L5("Forfaits aéroport depuis les 19 communes de Bruxelles : Zaventem 45 / 60 / 75 €, Charleroi 95 / 125 / 145 € (Business / Prestige / Van). Votre vol est suivi et 60 min d'attente sont offertes.","Luchthavenforfaits vanuit de 19 Brusselse gemeenten: Zaventem 45 / 60 / 75 €, Charleroi 95 / 125 / 145 € (Business / Prestige / Van). Uw vlucht wordt gevolgd, 60 min wachten gratis.","Airport flat rates from the 19 Brussels municipalities: Zaventem €45 / 60 / 75, Charleroi €95 / 125 / 145 (Business / Prestige / Van). Your flight is tracked and 60 min of waiting are free.","Flughafen-Pauschalen aus den 19 Brüsseler Gemeinden: Zaventem 45 / 60 / 75 €, Charleroi 95 / 125 / 145 € (Business / Prestige / Van). Ihr Flug wird verfolgt, 60 Min. Wartezeit gratis.","Tarifas fijas al aeropuerto desde los 19 municipios de Bruselas: Zaventem 45 / 60 / 75 €, Charleroi 95 / 125 / 145 € (Business / Prestige / Van). Seguimos su vuelo y 60 min de espera son gratis."),
   ab_tour:L5("Le Tour Bruxelles Signature dure 2 h avec 8 arrêts (Grand-Place, Atomium…) : 200 € en Business, 260 € en Prestige, 300 € en Van.","De Brussels Signature Tour duurt 2 u met 8 stops (Grote Markt, Atomium…): 200 € Business, 260 € Prestige, 300 € Van.","The Brussels Signature Tour lasts 2 h with 8 stops (Grand-Place, Atomium…): €200 Business, €260 Prestige, €300 Van.","Die Brüssel Signature Tour dauert 2 Std. mit 8 Stopps (Grand-Place, Atomium…): 200 € Business, 260 € Prestige, 300 € Van.","El Tour Bruselas Signature dura 2 h con 8 paradas (Grand-Place, Atomium…): 200 € Business, 260 € Prestige, 300 € Van."),
   ab_pay:L5("Vous payez en ligne par carte (Visa, Mastercard, Maestro), Bancontact ou PayPal, dans la fenêtre sécurisée PayPal. En espèces, vous payez 25 % en ligne pour confirmer et le reste au chauffeur.","U betaalt online met kaart (Visa, Mastercard, Maestro), Bancontact of PayPal, in het beveiligde PayPal-venster. Contant betaalt u 25 % online om te bevestigen en de rest aan de chauffeur.","You pay online by card (Visa, Mastercard, Maestro), Bancontact or PayPal, in PayPal's secure window. With cash, you pay 25% online to confirm and the rest to the driver.","Sie zahlen online mit Karte (Visa, Mastercard, Maestro), Bancontact oder PayPal im sicheren PayPal-Fenster. Bar zahlen Sie 25 % online zur Bestätigung und den Rest beim Fahrer.","Paga en línea con tarjeta (Visa, Mastercard, Maestro), Bancontact o PayPal, en la ventana segura de PayPal. En efectivo, paga el 25 % en línea para confirmar y el resto al chófer."),
-  ab_cancel:L5("Vous pouvez annuler gratuitement tant qu'aucun chauffeur n'a accepté, et si aucun chauffeur n'est disponible vous êtes remboursé à 100 %.","U kunt gratis annuleren zolang geen chauffeur heeft aanvaard, en zonder beschikbare chauffeur wordt u 100 % terugbetaald.","You can cancel for free until a driver accepts, and if no driver is available you get a 100% refund.","Sie können kostenlos stornieren, bis ein Fahrer annimmt. Ist kein Fahrer frei, erhalten Sie 100 % zurück.","Puede cancelar gratis mientras ningún chófer haya aceptado, y si no hay chófer se le reembolsa el 100 %."),
+  ab_cancel:L5("L'annulation est gratuite tant qu'aucun chauffeur n'a accepté, et jusqu'à {CH} h avant l'heure prévue pour une réservation à l'avance. Après, {CF} % du prix sont dus. Si aucun chauffeur n'est disponible, vous êtes remboursé à 100 %.","Annuleren is gratis zolang geen chauffeur aanvaardde, en tot {CH} u voor het geplande uur bij een vooraf geboekte rit. Daarna is {CF} % van de prijs verschuldigd. Zonder beschikbare chauffeur wordt u 100 % terugbetaald.","Cancelling is free until a driver accepts, and up to {CH} h before the scheduled time for advance bookings. After that, {CF}% of the price is due. If no driver is available, you get a 100% refund.","Die Stornierung ist kostenlos, bis ein Fahrer annimmt, und bei Vorausbuchungen bis {CH} Std. vor der geplanten Zeit. Danach sind {CF} % des Preises fällig. Ist kein Fahrer frei, erhalten Sie 100 % zurück.","Cancelar es gratis hasta que un chófer acepte, y hasta {CH} h antes de la hora prevista en reservas anticipadas. Después se cobra el {CF} % del precio. Si no hay chófer, se le reembolsa el 100 %."),
   ab_subs:L5("Deux abonnements sans engagement : Plus à 14,90 €/mois (−10 % sur chaque course) et Business à 49 €/mois (−15 %).","Twee abonnementen zonder verbintenis: Plus voor 14,90 €/maand (−10 % op elke rit) en Business voor 49 €/maand (−15 %).","Two no-commitment plans: Plus at €14.90/month (−10% on every ride) and Business at €49/month (−15%).","Zwei Abos ohne Bindung: Plus für 14,90 €/Monat (−10 % pro Fahrt) und Business für 49 €/Monat (−15 %).","Dos suscripciones sin permanencia: Plus a 14,90 €/mes (−10 % en cada trayecto) y Business a 49 €/mes (−15 %)."),
   ab_child:L5("Le siège enfant est offert : cochez-le dans « Ma course, à ma façon » au moment de réserver.","Het kinderzitje is gratis: vink het aan in « Mijn rit, op mijn manier » bij het reserveren.","Child seats are free: tick it in “My ride, my way” when booking.","Der Kindersitz ist gratis: Wählen Sie ihn bei der Buchung unter „Meine Fahrt, mein Stil“.","La silla infantil es gratis: márquela en «Mi trayecto, a mi manera» al reservar."),
   ab_pet:L5("Les animaux sont les bienvenus : cochez l'option animal en réservant pour que le chauffeur prévoie une housse.","Huisdieren zijn welkom: vink de optie aan bij het reserveren zodat de chauffeur een hoes voorziet.","Pets are welcome: tick the pet option when booking so the driver brings a cover.","Haustiere sind willkommen: Wählen Sie die Option bei der Buchung, der Fahrer bringt eine Schutzdecke mit.","Las mascotas son bienvenidas: marque la opción al reservar para que el chófer lleve una funda."),
@@ -2891,7 +2996,7 @@ function expOk(v){ const m=v.match(/^(\d{2})\s*\/\s*(\d{2})$/); if(!m) return fa
 function randToken(){ const a=new Uint8Array(16); (window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*256|0); return [...a].map(x=>x.toString(16).padStart(2,"0")).join(""); }
 function pwScore(p){ let s=0; if(p.length>=8) s++; if(p.length>=12) s++; if(/[a-z]/.test(p)&&/[A-Z]/.test(p)) s++; if(/\d/.test(p)) s++; if(/[^A-Za-z0-9]/.test(p)) s++; return p.length<8?0:Math.min(3,Math.max(1,s-1)); }
 const pwValid=p=>p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p);
-const profileDone=a=>!!(a&&a.first&&a.last&&a.address);
+const profileDone=a=>!!(a&&a.first&&a.last);
 function loadScript(src){ return new Promise((ok,ko)=>{ const s=document.createElement("script"); s.src=src; s.async=true; s.onload=ok; s.onerror=()=>ko(new Error("script "+src)); document.head.append(s); }); }
 function upsertAcc(email,data){ email=email.toLowerCase(); const a=ACC[email]||{email,created:Date.now(),points:0,sub:null,fav:null,cards:[]}; Object.assign(a,data); a.cards=a.cards||[];
   a.name=[a.first,a.last].filter(Boolean).join(" ")||a.name||email.split("@")[0]; ACC[email]=a; saveAcc(); return a; }
@@ -2957,7 +3062,7 @@ function authForm(mode,onDone,inModal,extra={}){
     if(m==="login") h=`${head(t("acc_login"),t("acc_why"))}${socials}<form novalidate>${inp("au-mail",t("acc_email"),"email","email")}${pw("au-pw",t("acc_pw"),"current-password")}
         <button type="button" class="lnk forgot" data-go="forgot">${t("au_forgot")}</button><button class="btn full big" type="submit">${t("acc_login")}</button></form>
         <button type="button" class="btn ghost full small" data-go="signup">${t("acc_new")}</button>${secure}`;
-    if(m==="signup") h=`${head(t("acc_signup"),t("acc_why"))}${socials}<form novalidate>${nameRow}${inp("au-mail",t("acc_email"),"email","email")}${inp("au-addr",t("acc_addr"),"text","street-address",t("acc_addr_ph"))}
+    if(m==="signup") h=`${head(t("acc_signup"),t("acc_why"))}${socials}<form novalidate>${nameRow}${inp("au-mail",t("acc_email"),"email","email")}
         ${inp("au-tel",t("acc_phone"),"tel","tel","+32 4.. .. .. ..",true)}${pw("au-pw",t("acc_pw"),"new-password",true)}${terms}<button class="btn full big" type="submit">${t("acc_signup")}</button></form>
         <button type="button" class="btn ghost full small" data-go="login">${t("acc_have")}</button>${secure}`;
     if(m==="forgot") h=`${head(t("au_forgot_t"),t("au_forgot_d"))}<form novalidate>${inp("au-mail",t("acc_email"),"email","email")}<button class="btn full big" type="submit">${t("au_send_link")}</button></form><button type="button" class="lnk" data-go="login">${t("au_back_login")}</button>`;
@@ -2969,7 +3074,7 @@ function authForm(mode,onDone,inModal,extra={}){
       :`${head(t("au_reset_t"),esc(t("au_reset_for",{m:st.email||""})))}<form novalidate>${pw("au-pw",t("au_pw_new"),"new-password",true)}${pw("au-pw2",t("au_pw_conf"),"new-password")}<button class="btn full big" type="submit">${t("au_save_pw")}</button></form>`;
     if(m==="confirm") h=`<div class="sent-ic">${ICON_MAIL}</div>${head(t("au_confirm_t"),esc(t("au_confirm_d",{m:st.vals["au-mail"]||""})))}<button type="button" class="btn full" data-go="login">${t("acc_login")}</button>`;
     if(m==="social") h=`${head(t("au_social_t",{p:SOC[st.prov].n}),t("au_social_d",{p:SOC[st.prov].n}))}<form novalidate>${inp("au-mail",t("acc_email"),"email","email")}<button class="btn full big" type="submit">${t("au_continue")}</button></form><button type="button" class="lnk" data-go="login">${t("au_back_login")}</button>`;
-    if(m==="complete") h=`${head(t("au_complete_t"),t("au_complete_d"))}<form novalidate>${nameRow}${inp("au-addr",t("acc_addr"),"text","street-address",t("acc_addr_ph"))}${inp("au-tel",t("acc_phone"),"tel","tel","+32 4.. .. .. ..",true)}${terms}<button class="btn full big" type="submit">${t("au_continue")}</button></form>`;
+    if(m==="complete") h=`${head(t("au_complete_t"),t("au_complete_d"))}<form novalidate>${nameRow}${inp("au-tel",t("acc_phone"),"tel","tel","+32 4.. .. .. ..",true)}${terms}<button class="btn full big" type="submit">${t("au_continue")}</button></form>`;
     box.innerHTML=h;
     // valeurs gardées
     const a=me&&ACC[me]; if(m==="complete"&&a&&!st.vals.__init){ st.vals={"au-first":a.first||"","au-last":a.last||"","au-addr":a.address||"","au-tel":a.phone||"",__init:1}; }
@@ -3017,7 +3122,8 @@ function authForm(mode,onDone,inModal,extra={}){
       if(Date.now()<lockUntil) return fail(t("au_locked",{s:Math.ceil((lockUntil-Date.now())/1000)}));
       if(!mail||!p1) return fail(t("acc_err_pw"));
       if(CLOUD){ const c=await sbInit(); if(!c) return fail(t("cloud_err")); const {data,error}=await c.auth.signInWithPassword({email:mail,password:p1});
-        if(error) return fail(sbErr(error)); await cloudLogin(data.user); return done(); }
+        if(error){ failCount[mail]=(failCount[mail]||0)+1; if(failCount[mail]>=5){ failCount[mail]=0; lockUntil=Date.now()+60e3; return fail(t("au_locked",{s:60})); } return fail(sbErr(error)); }
+        failCount[mail]=0; await cloudLogin(data.user); return done(); }
       const fa=await firebaseAuth().catch(()=>null);
       if(fa){ try{ await fa.signInWithEmailAndPassword(mail,p1); upsertAcc(mail,{provider:"password"}); login(mail); return done(); }catch(e){ return fail(fbErr(e)); } }
       const a=ACC[mail];
@@ -3025,15 +3131,16 @@ function authForm(mode,onDone,inModal,extra={}){
       if(!a||a.pw!==hashPw(p1)){ failCount[mail]=(failCount[mail]||0)+1; if(failCount[mail]>=5){ failCount[mail]=0; lockUntil=Date.now()+30e3; return fail(t("au_locked",{s:30})); } return fail(t("acc_err_pw")); }
       failCount[mail]=0; login(mail); return done(); }
     if(m==="signup"||m==="complete"){
-      const first=v("au-first"), last=v("au-last"), address=v("au-addr"), phone=v("au-tel");
-      if(!first||!last||!address||(m==="signup"&&(!mail||!p1))) return fail(t("acc_err_fields"));
+      const first=v("au-first").slice(0,40), last=v("au-last").slice(0,40), phone=v("au-tel").slice(0,24);
+      if(!first||!last||(m==="signup"&&(!mail||!p1))) return fail(t("acc_err_fields"));
+      if(phone&&!/^\+?[0-9 ./()-]{8,20}$/.test(phone)) return fail(t("au_err_phone"));
       if(m==="signup"&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return fail(t("acc_err_email"));
       if(m==="signup"&&!pwValid(p1)) return fail(t("au_pw_short"));
       if(!box.querySelector("#au-terms").checked) return fail(t("au_terms_err"));
-      const prof={first,last,address,phone,terms:Date.now()};
+      const prof={first,last,phone,terms:Date.now()};
       if(m==="complete"){ upsertAcc(me,prof); if(CLOUD) await cloudSaveProfile(prof); syncSubs(); save(); return onDone(); }
       if(CLOUD){ const c=await sbInit(); if(!c) return fail(t("cloud_err"));
-        const {data,error}=await c.auth.signUp({email:mail,password:p1,options:{emailRedirectTo:SITE_URL,data:{first,last,address,phone,terms:true}}});
+        const {data,error}=await c.auth.signUp({email:mail,password:p1,options:{emailRedirectTo:SITE_URL,data:{first,last,phone,terms:true}}});
         if(error) return fail(sbErr(error));
         if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length) return fail(t("acc_err_exists"));
         if(!data.session) return goMode("confirm");
@@ -3210,7 +3317,7 @@ cgv:["Conditions générales d'utilisation et de vente",`
 <h3>2. Votre compte</h3><p>Vous devez avoir 18 ans et donner des informations exactes (prénom, nom, adresse, e-mail ; téléphone facultatif). Vous gardez votre mot de passe secret. Vous pouvez supprimer votre compte à tout moment en nous écrivant.</p>
 <h3>3. Réservation et prix</h3><p>Le prix est fixe, affiché toutes taxes comprises (TVA 6 %) avant le paiement, et ne change pas en cours de route, sauf modification du trajet demandée par vous. La réservation est confirmée quand un chauffeur l'accepte ; vous recevez alors un e-mail de confirmation, le nom du chauffeur, la voiture, la plaque et un code de sécurité.</p>
 <h3>4. Paiement</h3><p>Vous payez en ligne par carte (Visa, Mastercard, Maestro), Bancontact ou PayPal. Les paiements sont traités par PayPal ; Ritoova ne reçoit jamais votre numéro de carte ni votre code de sécurité. Si vous payez en espèces, un acompte de 25 % est payé en ligne à la réservation et le reste est remis au chauffeur.</p>
-<h3>5. Annulation et remboursement</h3><p>Vous pouvez annuler gratuitement tant qu'aucun chauffeur n'a accepté la course. Si aucun chauffeur n'est disponible, vous êtes remboursé intégralement. Annulation après acceptation : ${TODO("frais d'annulation, ex. 10 € ou gratuit jusqu'à X min avant")}. Si vous ne vous présentez pas après le temps d'attente offert (60 min pour les aéroports, ${TODO("X min")} ailleurs) : ${TODO("montant dû")}.</p>
+<h3>5. Annulation et remboursement</h3><p>L'annulation est gratuite tant qu'aucun chauffeur n'a accepté la course et, pour une réservation à l'avance, jusqu'à ${SET.cancelH} heures avant l'heure de prise en charge prévue. Passé ce délai, des frais de ${SET.lateFee} % du prix de la course sont dus. Si aucun chauffeur n'est disponible, vous êtes remboursé intégralement. Toute course a un montant minimum de ${fmt(SET.min)}. Si vous ne vous présentez pas après le temps d'attente offert (60 min pour les aéroports, ${TODO("X min")} ailleurs) : ${TODO("montant dû")}.</p>
 <h3>6. Droit de rétractation</h3><p>Conformément au Code de droit économique (transposition de la directive 2011/83/UE), le droit de rétractation de 14 jours ne s'applique pas aux services de transport de passagers. Les règles d'annulation du point 5 s'appliquent.</p>
 <h3>7. Pourboire</h3><p>Le pourboire est facultatif. Il est versé à 100 % au chauffeur.</p>
 <h3>8. À bord</h3><p>Ceinture obligatoire, interdiction de fumer. Les dégâts ou salissures anormales causés volontairement peuvent être facturés au coût réel du nettoyage ou de la réparation. Objets oubliés : contactez-nous, nous vous mettons en relation avec le chauffeur.</p>
@@ -3237,7 +3344,7 @@ cgv:["Algemene gebruiks- en verkoopvoorwaarden",`
 <h3>2. Uw account</h3><p>U moet 18 jaar zijn en juiste gegevens geven (voornaam, naam, adres, e-mail; telefoon facultatief). U houdt uw wachtwoord geheim. U kunt uw account op elk moment laten verwijderen door ons te schrijven.</p>
 <h3>3. Reservering en prijs</h3><p>De prijs is vast, wordt inclusief alle taksen (btw 6 %) getoond vóór de betaling en verandert niet onderweg, behalve als u zelf een andere route vraagt. De reservering is bevestigd zodra een chauffeur ze aanvaardt; u krijgt dan een bevestigingsmail, de naam van de chauffeur, de wagen, de nummerplaat en een veiligheidscode.</p>
 <h3>4. Betaling</h3><p>U betaalt online met kaart (Visa, Mastercard, Maestro), Bancontact of PayPal. De betalingen worden verwerkt door PayPal; Ritoova ontvangt nooit uw kaartnummer of veiligheidscode. Betaalt u contant, dan betaalt u bij de reservering een voorschot van 25 % online en de rest aan de chauffeur.</p>
-<h3>5. Annulering en terugbetaling</h3><p>U kunt gratis annuleren zolang geen chauffeur de rit heeft aanvaard. Is er geen chauffeur beschikbaar, dan wordt u volledig terugbetaald. Annulering na aanvaarding: ${TODO("annuleringskosten")}. Als u niet komt opdagen na de gratis wachttijd (60 min op de luchthavens, ${TODO("X min")} elders): ${TODO("verschuldigd bedrag")}.</p>
+<h3>5. Annulering en terugbetaling</h3><p>Annuleren is gratis zolang geen chauffeur de rit heeft aanvaard en, bij een vooraf geboekte rit, tot ${SET.cancelH} uur voor het geplande ophaaluur. Daarna is ${SET.lateFee} % van de ritprijs verschuldigd. Is er geen chauffeur beschikbaar, dan wordt u volledig terugbetaald. Elke rit heeft een minimumbedrag van ${fmt(SET.min)}. Als u niet komt opdagen na de gratis wachttijd (60 min op de luchthavens, ${TODO("X min")} elders): ${TODO("verschuldigd bedrag")}.</p>
 <h3>6. Herroepingsrecht</h3><p>Volgens het Wetboek van economisch recht (omzetting van richtlijn 2011/83/EU) geldt het herroepingsrecht van 14 dagen niet voor personenvervoer. De annuleringsregels van punt 5 zijn van toepassing.</p>
 <h3>7. Fooi</h3><p>De fooi is facultatief en gaat voor 100 % naar de chauffeur.</p>
 <h3>8. Aan boord</h3><p>Gordel verplicht, roken verboden. Opzettelijke schade of abnormale bevuiling kan aangerekend worden tegen de werkelijke kosten van reiniging of herstelling. Vergeten voorwerpen: neem contact met ons op, wij brengen u in contact met de chauffeur.</p>
@@ -3315,7 +3422,8 @@ async function localBrain(text,bubble){
     else { const cls=/prestige/.test(n)?"prestige":/\bvan\b/.test(n)?"van":"business";
       const fill=()=>{ try{ PREP_TOOL.execute({depart:pa[0],arrivee:pb[0],classe:cls,heure:rt.time||""}); const q=quote(currentReq()); aiMsg("bot",t("ab_filled",{a:pa[0],b:pb[0],c:CATS[ui.cat].name,p:fmt(q.total)})); }catch(e){ aiMsg("bot",e.message); } };
       if(wantsBook){ await wait; bubble.parentNode.remove(); fill(); return; }
-      const {qs,km,min}=aiQuote(pa,pb); out=t("ab_price",{a:pa[0],b:pb[0],p:qs.map(([c,q])=>CATS[c].name+" "+fmt(q.total)).join(" · "),km,m:min});
+      const {qs,km,min}=aiQuote(pa,pb); out=t("ab_price",{a:pa[0],b:pb[0],p:qs.map(([c,q])=>CATS[c].name+" "+fmt(q.total)).join(" · "),km,m:min})+" "+t("min_note")+".";
+      const apStart=Object.values(AIRPORTS).some(v=>v.name===pa[0]); if(!apStart&&!zoneOk({type:"course",from:{lat:+pa[1],lng:+pa[2]}})){ out+=" "+t("zone_out"); await wait; bubble.textContent=out; $("ai-msgs").scrollTop=1e6; return; }
       acts.push([t("ai_book_btn"),fill]); } }
   else { const hit=AI_INTENTS.find(([,re])=>re.test(n)); out=t(hit?hit[0]:"ab_unknown"); if(hit&&hit[2]) acts.push(AI_ACT[hit[2]].map((x,i)=>i?x:x())); }
   await wait; bubble.textContent=out; if(acts.length) aiButtons(bubble,acts); $("ai-msgs").scrollTop=1e6;
