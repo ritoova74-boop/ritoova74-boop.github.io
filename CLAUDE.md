@@ -27,3 +27,4 @@
 - Pages Google : `node outils/pages.mjs https://www.ritoova.be` au lancement (retire `noindex`), `--test` avant.
 - E-mails : 1) domaine vérifié dans Resend ; 2) Supabase > Authentication > SMTP (Resend) et coller `supabase/emails/*.html` ; 3) déployer `supabase/functions/notify` (sans vérification JWT) avec ses secrets ; 4) lancer `emails.sql` ; 5) `MAIL_ON=true`.
 - Test local sans serveur : `http://localhost:…/?local=1`.
+- Accueil : plus de 3D ni three.js. Tableau des départs à palettes (`BOARD`, `updateBoard`, `flap`) : prix calculés par `quote()` avec des km fixes, animé une seule fois. La carte n'est chargée et dessinée que près de l'écran (`needMaps`, `loop`). Ne pas remettre d'animation continue sur l'accueil.
