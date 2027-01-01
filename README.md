@@ -72,7 +72,7 @@ Comptes, courses et chauffeurs sont partagés entre tous les appareils grâce à
 
 ## v2 (janvier 2027)
 
-- Serveur : lancer dans l'ordre `schema.sql`, `offers.sql`, `drivers_join.sql`, `v2.sql`. `nettoyage.sql` retire les données de test. `emails.sql` seulement quand la fonction `notify` est en ligne.
+- Serveur : lancer dans l'ordre `schema.sql`, `offers.sql`, `drivers_join.sql`, `v2.sql`, `v3.sql`. `nettoyage.sql` retire les données de test. `emails.sql` seulement quand la fonction `notify` est en ligne.
 - Le navigateur n'écrit jamais directement une course. Client : `save_ride` (réserver, annuler, relancer, noter). Chauffeur : `respond_ride`, `ride_step`. Le serveur calcule la file (`build_queue`), passe au suivant après 1 minute (`offer_next`, `advance_offers`), vérifie le prix (`price_floor`), les promos (`promo_amount`) et le code client (`ride_pins`, jamais visible par le chauffeur).
 - Prix : `quote()` dans `index.html`, même logique dans `price_floor` (plancher, à vol d'oiseau) et `outils/pages.mjs`. Dégressif `t1/t2/d1/d2`, venue du chauffeur au-delà de `free` km (`approachKm`), bornes régionales `REG` si `cap`. Changer l'un = changer les trois.
 - Les positions et plaques des chauffeurs ne sont plus publiques : un client voit seulement le chauffeur de sa course en cours.

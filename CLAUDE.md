@@ -18,7 +18,7 @@
 
 ## v2 (janvier 2027)
 
-- Serveur : lancer dans l'ordre `schema.sql`, `offers.sql`, `drivers_join.sql`, `v2.sql`. `nettoyage.sql` retire les données de test. `emails.sql` seulement quand la fonction `notify` est en ligne.
+- Serveur : lancer dans l'ordre `schema.sql`, `offers.sql`, `drivers_join.sql`, `v2.sql`, `v3.sql`. `nettoyage.sql` retire les données de test. `emails.sql` seulement quand la fonction `notify` est en ligne.
 - Le navigateur n'écrit jamais directement une course. Client : `save_ride` (réserver, annuler, relancer, noter). Chauffeur : `respond_ride`, `ride_step`. Le serveur calcule la file (`build_queue`), passe au suivant après 1 minute (`offer_next`, `advance_offers`), vérifie le prix (`price_floor`), les promos (`promo_amount`) et le code client (`ride_pins`, jamais visible par le chauffeur).
 - Prix : `quote()` dans `index.html`, même logique dans `price_floor` (plancher, à vol d'oiseau) et `outils/pages.mjs`. Dégressif `t1/t2/d1/d2`, venue du chauffeur au-delà de `free` km (`approachKm`), bornes régionales `REG` si `cap`. Changer l'un = changer les trois.
 - Les positions et plaques des chauffeurs ne sont plus publiques : un client voit seulement le chauffeur de sa course en cours.
@@ -28,3 +28,5 @@
 - E-mails : 1) domaine vérifié dans Resend ; 2) Supabase > Authentication > SMTP (Resend) et coller `supabase/emails/*.html` ; 3) déployer `supabase/functions/notify` (sans vérification JWT) avec ses secrets ; 4) lancer `emails.sql` ; 5) `MAIL_ON=true`.
 - Test local sans serveur : `http://localhost:…/?local=1`.
 - Accueil : plus de 3D ni three.js. Tableau des départs à palettes (`BOARD`, `updateBoard`, `flap`) : prix calculés par `quote()` avec des km fixes, animé une seule fois. La carte n'est chargée et dessinée que près de l'écran (`needMaps`, `loop`). Ne pas remettre d'animation continue sur l'accueil.
+- Voitures : Business seule réservable. Van VIP affiché « bientôt » tant que `SET.vanOff` vaut 1 (Admin > Tarifs). Prestige retiré.
+- Prix de lancement : les tarifs réglés sont le prix de lancement ; `quote().normal` = tarif normal (+`SET.up` %), annoncé « ensuite … », appliqué automatiquement après `SET.upEnd` (site, `price_floor`, pages trajets). Ne jamais le barrer : il n'a pas encore été pratiqué.
