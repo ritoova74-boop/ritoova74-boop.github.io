@@ -29,4 +29,4 @@
 - Test local sans serveur : `http://localhost:…/?local=1`.
 - Accueil : plus de 3D ni three.js. Tableau des départs à palettes (`BOARD`, `updateBoard`, `flap`) : prix calculés par `quote()` avec des km fixes, animé une seule fois. La carte n'est chargée et dessinée que près de l'écran (`needMaps`, `loop`). Ne pas remettre d'animation continue sur l'accueil.
 - Voitures : Business seule réservable. Van VIP affiché « bientôt » tant que `SET.vanOff` vaut 1 (Admin > Tarifs). Prestige retiré.
-- Prix de lancement : les tarifs réglés sont le prix de lancement ; `quote().normal` = tarif normal (+`SET.up` %), annoncé « ensuite … », appliqué automatiquement après `SET.upEnd` (site, `price_floor`, pages trajets). Ne jamais le barrer : il n'a pas encore été pratiqué.
+- Prix de lancement : les tarifs réglés sont le prix de lancement ; `quote().normal` = tarif normal (+`SET.up` %), affiché barré avec « après le lancement » (décision du propriétaire), appliqué automatiquement après `SET.upEnd` (site, `price_floor`, pages trajets). Ne jamais retirer la mention « après le lancement » : ce prix n'a pas encore été pratiqué.
